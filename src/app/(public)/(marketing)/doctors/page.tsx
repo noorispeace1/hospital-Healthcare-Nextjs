@@ -237,7 +237,7 @@ export default function DoctorsConsultationPage() {
   return (
     <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 pb-20">
       {/* 1. Header Search Bar (DocTime Inspired Top Quick Search) */}
-      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs sticky top-16 z-20">
+      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs sm:sticky sm:top-[72px] z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-col md:flex-row items-center gap-3">
             {/* Search Input */}
@@ -778,7 +778,8 @@ export default function DoctorsConsultationPage() {
                 id="all-doctors-heading"
                 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
               >
-                All Available Doctors ({filteredLiveDoctors.length + filteredDoctors.length})
+                All Available Doctors (
+                {filteredLiveDoctors.length + filteredDoctors.length})
               </h2>
               <p className="text-xs text-slate-500 dark:text-zinc-400">
                 Book immediate video appointments or schedule physical hospital
@@ -807,8 +808,8 @@ export default function DoctorsConsultationPage() {
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>
-                  Live Published Schedules Today ({filteredLiveDoctors.length}) —
-                  Instant bKash Checkout
+                  Live Published Schedules Today ({filteredLiveDoctors.length})
+                  — Instant bKash Checkout
                 </span>
               </div>
               <PublishedSlotCards doctors={filteredLiveDoctors} />
