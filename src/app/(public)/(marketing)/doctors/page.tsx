@@ -18,7 +18,9 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import PublishedSlotCards from "@/components/modules/slots/PublishedSlotCards";
 import { doctorsData } from "@/data/doctors-data";
+import { useAvailableTodayDoctors } from "@/hooks";
 
 // Top Promotional Banner Slider Data (Matching Screenshot 5)
 const promoBanners = [
@@ -175,6 +177,22 @@ export default function DoctorsConsultationPage() {
     }, 6000);
     return () => clearInterval(timer);
   }, []);
+
+  const { data: availableTodayRes } = useAvailableTodayDoctors();
+  const availableTodayDoctors = availableTodayRes?.data || [];
+
+  const filteredLiveDoctors = availableTodayDoctors.filter((doc) => {
+    const q = searchQuery.toLowerCase().trim();
+    const matchesSearch =
+      !q ||
+      doc.name.toLowerCase().includes(q) ||
+      doc.specialization.toLowerCase().includes(q) ||
+      doc.qualifications.toLowerCase().includes(q);
+    const matchesDept =
+      selectedDept === "All" ||
+      doc.specialization.toLowerCase().includes(selectedDept.toLowerCase());
+    return matchesSearch && matchesDept;
+  });
 
   const scrollSpecialists = (direction: "left" | "right") => {
     if (specialistsScrollRef.current) {
@@ -760,21 +778,44 @@ export default function DoctorsConsultationPage() {
                 id="all-doctors-heading"
                 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
               >
-                All Available Doctors ({filteredDoctors.length})
+                All Available Doctors ({filteredLiveDoctors.length + filteredDoctors.length})
               </h2>
               <p className="text-xs text-slate-500 dark:text-zinc-400">
                 Book immediate video appointments or schedule physical hospital
                 visits
               </p>
             </div>
-            {searchQuery && (
-              <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
-                Filtering by: &ldquo;{searchQuery}&rdquo;
-              </span>
-            )}
+            <div className="flex items-center gap-3">
+              {searchQuery && (
+                <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                  Filtering by: &ldquo;{searchQuery}&rdquo;
+                </span>
+              )}
+              <Link
+                href="/slots"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800 transition-colors"
+              >
+                <span>Today&apos;s Live Slots</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
-          {filteredDoctors.length === 0 ? (
+          {/* Live Published Doctor Schedule Cards (Direct bKash Checkout) */}
+          {filteredLiveDoctors.length > 0 && (
+            <div className="space-y-3 pb-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>
+                  Live Published Schedules Today ({filteredLiveDoctors.length}) —
+                  Instant bKash Checkout
+                </span>
+              </div>
+              <PublishedSlotCards doctors={filteredLiveDoctors} />
+            </div>
+          )}
+
+          {filteredDoctors.length === 0 && filteredLiveDoctors.length === 0 ? (
             <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-8 text-center space-y-3">
               <Stethoscope className="w-10 h-10 text-slate-400 mx-auto" />
               <h3 className="font-bold text-slate-800 dark:text-zinc-200">
@@ -856,7 +897,7 @@ export default function DoctorsConsultationPage() {
 
                   <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-2">
                     <Link
-                      href={`/doctors/${doc.id}`}
+                      href={`/checkout?doctor=${encodeURIComponent(doc.specialty)}`}
                       className="flex-1 py-2 text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors"
                     >
                       Book Appointment
@@ -864,10 +905,10 @@ export default function DoctorsConsultationPage() {
                     <Link
                       href={`/doctors/${doc.id}`}
                       className="px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold transition-colors flex items-center gap-1"
-                      title="Instant Video Consultation"
+                      title="View Doctor Profile"
                     >
                       <Video className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                      <span>Instant</span>
+                      <span>Profile</span>
                     </Link>
                   </div>
                 </div>

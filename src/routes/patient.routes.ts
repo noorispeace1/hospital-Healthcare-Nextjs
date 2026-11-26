@@ -2,29 +2,19 @@ const prefix = "/patient";
 
 export const patientRoutes = [
   {
-    title: "Bookings",
+    title: "Patient Portal",
     items: [
       {
-        title: "Overview",
+        title: "Overview & Bookings",
         url: `${prefix}`,
       },
       {
-        title: "Payment History",
-        url: `${prefix}`,
-      },
-    ],
-  },
-  {
-    title: "App Settings",
-    items: [
-      {
-        title: "Routing",
-        url: "#",
+        title: "Find Doctors",
+        url: "/doctors",
       },
       {
-        title: "Data Fetching",
-        url: "#",
-        isActive: true,
+        title: "AI Health Assistant",
+        url: "/ai-assistant",
       },
     ],
   },

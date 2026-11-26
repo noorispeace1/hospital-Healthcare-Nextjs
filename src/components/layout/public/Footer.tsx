@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   Award,
@@ -10,8 +12,12 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/assets/svg/Logo";
+import { useGetMe } from "@/hooks";
 
 export default function Footer() {
+  const { data } = useGetMe();
+  const isLoggedIn = Boolean(data?.data);
+
   return (
     <footer className="w-full bg-zinc-950 text-zinc-300 border-t border-zinc-800">
       {/* Top Banner / Fast Booking Hotline */}
@@ -40,10 +46,12 @@ export default function Footer() {
               <span>+880 1700-000000</span>
             </a>
             <Link
-              href="/register"
+              href={isLoggedIn ? "/doctors" : "/register"}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/20"
             >
-              <span>Book Appointment Now</span>
+              <span>
+                {isLoggedIn ? "Browse Doctors" : "Book Appointment Now"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -95,7 +103,8 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-zinc-400">
               <li>
                 <Link
-                  href="/#doctors"
+                  href="/doctors"
+                  prefetch={isLoggedIn}
                   className="hover:text-blue-400 transition-colors"
                 >
                   Find a Doctor
@@ -103,36 +112,42 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/register"
+                  href="/specialties"
+                  prefetch={isLoggedIn}
                   className="hover:text-blue-400 transition-colors"
                 >
-                  Create Patient Account
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="hover:text-blue-400 transition-colors"
-                >
-                  Patient Sign In
+                  Medical Specialties
                 </Link>
               </li>
               <li>
                 <Link
                   href="/ai-assistant"
+                  prefetch={isLoggedIn}
                   className="hover:text-blue-400 transition-colors"
                 >
                   AI Symptom Checker
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/patient"
-                  className="hover:text-blue-400 transition-colors"
-                >
-                  My Prescriptions & Bills
-                </Link>
-              </li>
+              {!isLoggedIn && (
+                <>
+                  <li>
+                    <Link
+                      href="/register"
+                      className="hover:text-blue-400 transition-colors"
+                    >
+                      Create Patient Account
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/login"
+                      className="hover:text-blue-400 transition-colors"
+                    >
+                      Patient Sign In
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
 
@@ -142,33 +157,30 @@ export default function Footer() {
               For Doctors & Clinics
             </h4>
             <ul className="space-y-2 text-sm text-zinc-400">
-              <li>
-                <Link
-                  href="/apply"
-                  className="hover:text-blue-400 transition-colors font-medium text-blue-300"
-                >
-                  Join as Doctor (Apply)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/apply/verify-account"
-                  className="hover:text-blue-400 transition-colors"
-                >
-                  Verify Doctor Account
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="hover:text-blue-400 transition-colors"
-                >
-                  Doctor Portal Login
-                </Link>
-              </li>
+              {!isLoggedIn && (
+                <>
+                  <li>
+                    <Link
+                      href="/apply"
+                      className="hover:text-blue-400 transition-colors font-medium text-blue-300"
+                    >
+                      Join as Doctor (Apply)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/login"
+                      className="hover:text-blue-400 transition-colors"
+                    >
+                      Doctor Portal Login
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link
                   href="/about-us"
+                  prefetch={isLoggedIn}
                   className="hover:text-blue-400 transition-colors"
                 >
                   About Sync Healthcare

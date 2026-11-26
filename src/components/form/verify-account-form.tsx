@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Card,
@@ -26,6 +27,7 @@ export default function VerifyAccountForm({
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const [otp, setOtp] = useState("");
   const [isInvalid, setIsInvalid] = useState(false);
@@ -37,6 +39,7 @@ export default function VerifyAccountForm({
   const verify = mode === "doctor" ? verifyDoctor : verifyPatient;
 
   const email = searchParams.get("email") || "";
+  const redirectParam = searchParams.get("redirect");
 
   useEffect(() => {
     if (!email) {
@@ -68,13 +71,14 @@ export default function VerifyAccountForm({
     };
 
     verify(verifyData, {
-      onSuccess: (res) => {
+      onSuccess: async (res) => {
         if (!res.success) {
           toast.add({
             title: "Server Failure",
             description: "Something went wrong. Please try again",
             type: "error",
           });
+          return;
         }
 
         if (mode === "doctor") {
@@ -94,7 +98,15 @@ export default function VerifyAccountForm({
           description: "Welcome onboard",
           type: "success",
         });
-        router.push("/");
+        await queryClient.invalidateQueries({ queryKey: ["user"] });
+        router.refresh();
+        router.push(
+          redirectParam &&
+            redirectParam.startsWith("/") &&
+            !redirectParam.startsWith("/patient")
+            ? redirectParam
+            : "/",
+        );
       },
       onError: (err) => {
         toast.add({

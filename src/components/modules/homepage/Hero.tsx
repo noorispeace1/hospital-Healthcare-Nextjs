@@ -96,7 +96,7 @@ const ribbonCards = [
     id: "find-doctor",
     title: "FIND A DOCTOR",
     subtitle: "All our staff by department",
-    link: "#doctors",
+    link: "/doctors",
     bgColor: "bg-[#007cd6] hover:bg-[#0070c2]",
     icon: UserCheck,
   },

@@ -164,11 +164,11 @@ export default function DoctorDetailClient({ doctorId }: { doctorId: string }) {
 
               {/* Book Appointment CTA Button */}
               <Link
-                href="/register"
+                href={`/checkout?doctor=${encodeURIComponent(doctor.specialty)}`}
                 className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 transition-all active:scale-98"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Book Appointment</span>
+                <span>Book Appointment &amp; Pay (bKash)</span>
               </Link>
             </div>
           </div>

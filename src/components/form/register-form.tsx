@@ -3,7 +3,7 @@
 import { useForm } from "@tanstack/react-form";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +23,8 @@ import { Spinner } from "../ui/spinner";
 
 export function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectParam = searchParams.get("redirect");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -70,6 +72,9 @@ export function RegisterForm() {
             type: "success",
           });
           const params = new URLSearchParams({ email: registrationData.email });
+          if (redirectParam && redirectParam.startsWith("/")) {
+            params.set("redirect", redirectParam);
+          }
           router.push(`/register/verify-account?${params.toString()}`);
         },
         onError: (err) => {
@@ -283,7 +288,11 @@ export function RegisterForm() {
       <div className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link
-          href="/login"
+          href={
+            redirectParam
+              ? `/login?redirect=${encodeURIComponent(redirectParam)}`
+              : "/login"
+          }
           className="font-medium underline underline-offset-4 hover:text-primary"
         >
           Login
