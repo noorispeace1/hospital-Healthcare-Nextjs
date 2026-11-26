@@ -1,5 +1,5 @@
 import apiClient from "@/lib/apiClient";
-import {
+import type {
   LoginPayload,
   RegistrationPayload,
   VerifyAccountPayload,
@@ -27,4 +27,28 @@ export function getMe() {
 
 export function googleOAuth(payload: { idToken: string }) {
   return apiClient("/auth/google", { method: "POST", body: payload });
+}
+
+export function updateProfile(payload: {
+  name?: string;
+  email?: string;
+  contactNumber?: string;
+  address?: string;
+}) {
+  return apiClient("/user/profile", { method: "PATCH", body: payload });
+}
+
+export function changePassword(payload: {
+  oldPassword?: string;
+  newPassword: string;
+}) {
+  return apiClient("/user/change-password", { method: "POST", body: payload });
+}
+
+export function deleteAccount() {
+  return apiClient("/user/account", { method: "DELETE" });
+}
+
+export function uploadProfileImage(formData: FormData) {
+  return apiClient("/user/profile-image", { method: "PATCH", body: formData });
 }
