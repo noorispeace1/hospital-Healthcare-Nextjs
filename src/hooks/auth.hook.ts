@@ -43,5 +43,7 @@ export function useGetMe() {
     queryKey: ["user"],
     queryFn: getMe,
     retry: false,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
   });
 }

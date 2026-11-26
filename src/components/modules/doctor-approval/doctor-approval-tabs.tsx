@@ -5,24 +5,24 @@ import DoctorApprovalTable from "./doctor-approval-table";
 
 export default function DoctorApprovalTabs() {
   return (
-    <Tabs defaultValue="pending">
-      <TabsList>
-        <TabsTrigger value="pending">Pending</TabsTrigger>
-        <TabsTrigger value="approved">Approved</TabsTrigger>
+    <Tabs defaultValue="pending" className="space-y-6">
+      <TabsList className="bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-lg">
+        <TabsTrigger value="pending">Pending Verification</TabsTrigger>
+        <TabsTrigger value="approved">Approved Doctors</TabsTrigger>
         <TabsTrigger value="rejected">Rejected</TabsTrigger>
-        <TabsTrigger value="all">All</TabsTrigger>
+        <TabsTrigger value="all">All Registrations</TabsTrigger>
       </TabsList>
       <TabsContent value="pending">
-        <DoctorApprovalTable />
+        <DoctorApprovalTable status="PENDING" />
       </TabsContent>
       <TabsContent value="approved">
-        <DoctorApprovalTable />
+        <DoctorApprovalTable status="APPROVED" />
       </TabsContent>
       <TabsContent value="rejected">
-        <DoctorApprovalTable />
+        <DoctorApprovalTable status="REJECTED" />
       </TabsContent>
       <TabsContent value="all">
-        <DoctorApprovalTable />
+        <DoctorApprovalTable status="ALL" />
       </TabsContent>
     </Tabs>
   );

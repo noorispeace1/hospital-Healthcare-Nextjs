@@ -2,28 +2,41 @@ const prefix = "/admin";
 
 export const adminRoutes = [
   {
-    title: "Management",
+    title: "Overview & Analytics",
     items: [
       {
         title: "Overview",
         url: `${prefix}`,
       },
+    ],
+  },
+  {
+    title: "Doctor Management",
+    items: [
       {
         title: "Doctor Approval",
         url: `${prefix}/approve-doctor`,
       },
+      {
+        title: "All Doctors",
+        url: `${prefix}/doctors`,
+      },
     ],
   },
   {
-    title: "App Settings",
+    title: "Hospital Operations",
     items: [
       {
-        title: "Routing",
-        url: "#",
+        title: "Appointments",
+        url: `${prefix}/appointments`,
       },
       {
-        title: "Data Fetching",
-        url: "#",
+        title: "Transactions",
+        url: `${prefix}/payments`,
+      },
+      {
+        title: "Doctor Schedules",
+        url: `${prefix}/schedules`,
       },
     ],
   },

@@ -2,29 +2,38 @@ const prefix = "/doctor";
 
 export const doctorRoutes = [
   {
-    title: "Schedule",
+    title: "Practice Overview",
     items: [
       {
-        title: "Overview",
-        url: `${prefix}`,
-      },
-      {
-        title: "Create Schedule",
+        title: "Dashboard",
         url: `${prefix}`,
       },
     ],
   },
   {
-    title: "App Settings",
+    title: "Patient Consultations",
     items: [
       {
-        title: "Routing",
-        url: "#",
+        title: "Appointments",
+        url: `${prefix}/appointments`,
       },
+    ],
+  },
+  {
+    title: "Time & Availability",
+    items: [
       {
-        title: "Data Fetching",
-        url: "#",
-        isActive: true,
+        title: "My Schedules",
+        url: `${prefix}/schedules`,
+      },
+    ],
+  },
+  {
+    title: "Account",
+    items: [
+      {
+        title: "My Profile",
+        url: `${prefix}/profile`,
       },
     ],
   },

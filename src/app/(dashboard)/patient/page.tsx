@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function page() {
-  redirect("/");
+export default function PatientPage() {
+  redirect("/appointments");
 }

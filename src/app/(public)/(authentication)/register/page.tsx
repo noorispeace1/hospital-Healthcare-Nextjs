@@ -1,7 +1,7 @@
 import Logo from "@/assets/svg/Logo";
 import { RegisterForm } from "@/components/form/register-form";
-
 import Link from "next/link";
+import { Suspense } from "react";
 
 export default function RegisterPage() {
   return (
@@ -17,7 +17,15 @@ export default function RegisterPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <RegisterForm />
+            <Suspense
+              fallback={
+                <div className="text-center text-sm text-slate-500">
+                  Loading form...
+                </div>
+              }
+            >
+              <RegisterForm />
+            </Suspense>
           </div>
         </div>
       </div>

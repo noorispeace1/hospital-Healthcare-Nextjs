@@ -11,9 +11,9 @@ import {
   FieldSeparator,
 } from "../ui/field";
 import { loginSchema } from "@/validation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Eye, EyeClosed } from "lucide-react";
-import { useGoogleOAuth, useLogin } from "@/hooks";
+import { useGetMe, useGoogleOAuth, useLogin } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { toast } from "../ui/toast";
 import { Spinner } from "../ui/spinner";
@@ -24,6 +24,21 @@ import GoogleLoginComponent from "../modules/google-login/GoogleLogin";
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+
+  const { data: meData } = useGetMe();
+
+  useEffect(() => {
+    if (meData?.data) {
+      const role = meData.data.role;
+      if (role === "SUPER_ADMIN" || role === "ADMIN") {
+        router.replace("/admin");
+      } else if (role === "DOCTOR") {
+        router.replace("/doctor");
+      } else {
+        router.replace("/");
+      }
+    }
+  }, [meData, router]);
 
   const { mutate: login, isPending: loginPending } = useLogin();
 
@@ -42,13 +57,20 @@ export default function LoginForm() {
       };
 
       login(loginData, {
-        onSuccess: (res) => {
+        onSuccess: (res: any) => {
           toast.add({
             title: "Login Success",
             description: "Welcome back",
             type: "success",
           });
-          router.push("/");
+          const role = res?.data?.user?.role;
+          if (role === "SUPER_ADMIN" || role === "ADMIN") {
+            router.push("/admin");
+          } else if (role === "DOCTOR") {
+            router.push("/doctor");
+          } else {
+            router.push("/");
+          }
         },
         onError: (err) => {
           toast.add({
