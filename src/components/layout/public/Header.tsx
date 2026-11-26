@@ -2,18 +2,25 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  Bot,
   CalendarCheck,
+  ChevronRight,
+  HeartPulse,
+  Home,
   LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
+  Phone,
+  ShieldCheck,
   Stethoscope,
+  UserCheck,
   UserPlus,
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Logo from "@/assets/svg/Logo";
 import { toast } from "@/components/ui/toast";
 import { useGetMe, useLogout, useMyAppointments } from "@/hooks";
@@ -22,6 +29,7 @@ import type { UserRole } from "@/types";
 interface NavRoute {
   name: string;
   url: string;
+  icon: typeof Home;
   badge?: number;
   isHighlight?: boolean;
 }
@@ -29,6 +37,7 @@ interface NavRoute {
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   const { data, isLoading } = useGetMe();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
@@ -43,12 +52,18 @@ export default function Header() {
   const myAppointments = myAppointmentsRes?.data || [];
   const bookedCount = myAppointments.length;
 
+  // Auto-close mobile menu on route change
+  // biome-ignore lint/correctness/useExhaustiveDependencies: auto-close on navigation
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
   const baseRoutes: NavRoute[] = [
-    { name: "Home", url: "/" },
-    { name: "Doctors", url: "/doctors" },
-    { name: "Specialties", url: "/specialties" },
-    { name: "AI Health Assistant", url: "/ai-assistant" },
-    { name: "About Us", url: "/about-us" },
+    { name: "Home", url: "/", icon: Home },
+    { name: "Doctors", url: "/doctors", icon: UserCheck },
+    { name: "Specialties", url: "/specialties", icon: Stethoscope },
+    { name: "AI Health Assistant", url: "/ai-assistant", icon: Bot },
+    { name: "About Us", url: "/about-us", icon: HeartPulse },
   ];
 
   // Dynamically add Booked Appointments when patient is logged in or appointments exist
@@ -59,6 +74,7 @@ export default function Header() {
           {
             name: "Booked Appointments",
             url: "/appointments",
+            icon: CalendarCheck,
             badge: bookedCount > 0 ? bookedCount : undefined,
             isHighlight: true,
           },
@@ -87,7 +103,7 @@ export default function Header() {
       },
       onError: () => {
         toast.add({
-          title: "Logout failed",
+          title: "Logout Failed",
           description: "Something went wrong while logging out.",
           type: "error",
         });
@@ -95,131 +111,190 @@ export default function Header() {
     });
   };
 
+  // User initials for classy avatar
+  const userInitials = (user?.name || user?.email || "U")
+    .split(" ")
+    .map((n: string) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top emergency announcement bar */}
-      <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-cyan-700 text-white text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-medium tracking-wide">
-              Emergency & 24/7 AI Triage Active
+      {/* 1. Top Emergency Announcement Bar (Classy Deep Indigo/Cobalt Gradient) */}
+      <div className="bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white text-[11px] sm:text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-blue-900/40">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          {/* Emergency & Hotline info */}
+          <div className="flex items-center gap-2.5 truncate">
+            <span className="relative flex h-2 w-2 flex-shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span className="hidden sm:inline text-blue-200">|</span>
-            <span className="hidden sm:inline text-blue-100">
-              Immediate Care Hotline:{" "}
-              <strong className="text-white">+880 1700-000000</strong>
+            <span className="font-semibold tracking-wide text-blue-100 truncate">
+              24/7 AI Triage Active
             </span>
+            <span className="hidden sm:inline text-blue-400/60">|</span>
+            <a
+              href="tel:+8801700000000"
+              className="hidden sm:inline-flex items-center gap-1.5 text-blue-200 hover:text-white transition-colors"
+            >
+              <Phone className="w-3 h-3 text-emerald-400" />
+              <span>
+                Hotline:{" "}
+                <strong className="text-white font-bold">
+                  +880 1700-000000
+                </strong>
+              </span>
+            </a>
           </div>
-          <div className="flex items-center gap-4 text-blue-100">
-            {!data && (
+
+          {/* Quick link on top bar */}
+          <div className="flex items-center gap-4 text-blue-200 flex-shrink-0">
+            {!data ? (
               <Link
                 href="/apply"
-                className="hover:text-white transition-colors flex items-center gap-1 font-semibold cursor-pointer text-xs"
+                className="hover:text-white transition-colors flex items-center gap-1 font-semibold text-[11px] sm:text-xs text-blue-100"
               >
-                <Stethoscope className="w-3.5 h-3.5" />
+                <Stethoscope className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Join as Doctor</span>
               </Link>
+            ) : role === "PATIENT" && bookedCount > 0 ? (
+              <Link
+                href="/appointments"
+                className="hover:text-white transition-colors flex items-center gap-1 font-semibold text-[11px] sm:text-xs text-emerald-300"
+              >
+                <CalendarCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Active Bookings ({bookedCount})</span>
+              </Link>
+            ) : (
+              <div className="hidden sm:flex items-center gap-1 text-[11px] text-blue-300">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span>BMDC Verified Healthcare</span>
+              </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* Main navigation */}
-      <div className="backdrop-blur-xl bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-all shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+      {/* 2. Main Navigation Bar (Ultra-clean Classy Glassmorphism) */}
+      <div className="backdrop-blur-xl bg-white/95 dark:bg-zinc-950/95 border-b border-slate-200/80 dark:border-zinc-800/80 shadow-xs transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex items-center justify-center p-1 rounded-xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 group-hover:scale-105 transition-transform duration-200">
+          <Link
+            href="/"
+            className="flex items-center gap-3 group flex-shrink-0"
+          >
+            <div className="relative flex items-center justify-center p-1.5 rounded-xl bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-cyan-500/10 border border-blue-500/20 group-hover:scale-105 group-hover:border-blue-500/40 transition-all duration-300 shadow-xs">
               <Logo />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">
+                <span className="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">
                   Sync
                 </span>
-                <span className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
                   Healthcare
                 </span>
               </div>
-              <span className="text-[10px] uppercase font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 -mt-1">
+              <span className="text-[9px] uppercase font-bold tracking-widest text-slate-500 dark:text-zinc-400 -mt-1 hidden sm:block">
                 Synchronized Medical Care
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-            {routes.map((route) => (
-              <Link
-                key={route.url}
-                href={route.url}
-                className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all flex items-center gap-1.5 ${
-                  route.isHighlight
-                    ? "text-blue-600 dark:text-blue-400 bg-blue-50/90 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-bold border border-blue-200/80 dark:border-blue-900/80 shadow-xs"
-                    : "text-zinc-600 hover:text-blue-600 dark:text-zinc-300 dark:hover:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
-                }`}
-              >
-                {route.isHighlight && (
-                  <CalendarCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                )}
-                <span>{route.name}</span>
-                {route.badge !== undefined && (
-                  <span className="ml-0.5 px-1.5 py-0.2 text-[10px] font-black rounded-full bg-blue-600 text-white">
-                    {route.badge}
-                  </span>
-                )}
-              </Link>
-            ))}
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {routes.map((route) => {
+              const Icon = route.icon;
+              const isActive =
+                route.url === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(route.url);
+
+              return (
+                <Link
+                  key={route.url}
+                  href={route.url}
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-xl transition-all flex items-center gap-2 relative ${
+                    route.isHighlight
+                      ? "text-blue-600 dark:text-blue-400 bg-blue-50/90 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-900/80 shadow-xs"
+                      : isActive
+                        ? "text-blue-600 dark:text-blue-400 bg-slate-100/90 dark:bg-zinc-800/80 font-bold"
+                        : "text-slate-600 hover:text-blue-600 dark:text-zinc-300 dark:hover:text-blue-400 hover:bg-slate-100/60 dark:hover:bg-zinc-800/50"
+                  }`}
+                >
+                  <Icon
+                    className={`w-3.5 h-3.5 ${route.isHighlight ? "text-blue-600 dark:text-blue-400" : ""}`}
+                  />
+                  <span>{route.name}</span>
+                  {route.badge !== undefined && (
+                    <span className="px-1.5 py-0.2 text-[10px] font-black rounded-full bg-blue-600 text-white shadow-2xs">
+                      {route.badge}
+                    </span>
+                  )}
+                  {isActive && !route.isHighlight && (
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-blue-600 rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
 
             {hasDashboard && role && dashboardRoute[role] && (
               <Link
                 href={dashboardRoute[role]}
-                className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 rounded-lg border border-blue-200 dark:border-blue-900/50 hover:bg-blue-100 transition-all"
+                className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200/80 dark:border-blue-900/60 hover:bg-blue-100 transition-all shadow-xs ml-1"
               >
-                <LayoutDashboard className="w-4 h-4" />
+                <LayoutDashboard className="w-3.5 h-3.5" />
                 <span>Dashboard</span>
               </Link>
             )}
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right Action Buttons (Desktop & Tablet) */}
+          <div className="hidden sm:flex items-center gap-2.5">
             {!isLoading && !data && (
-              <>
+              <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:text-blue-600 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-zinc-200 hover:text-blue-600 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 transition-all"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-3.5 h-3.5" />
                   <span>Login</span>
                 </Link>
 
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 rounded-xl shadow-xs hover:shadow-md transition-all active:scale-95"
                 >
-                  <UserPlus className="w-4 h-4" />
+                  <UserPlus className="w-3.5 h-3.5" />
                   <span>Get Started</span>
                 </Link>
-              </>
+              </div>
             )}
 
             {!isLoading && data && (
-              <div className="flex items-center gap-3">
-                <div className="text-right hidden lg:block">
-                  <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {user?.name || user?.email}
+              <div className="flex items-center gap-2.5">
+                {/* User Profile Pill */}
+                <div className="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800">
+                  <div className="relative w-7 h-7 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-[11px] flex items-center justify-center flex-shrink-0 shadow-xs">
+                    {userInitials}
+                    <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-900" />
                   </div>
-                  <span className="inline-block px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                    {role}
-                  </span>
+                  <div className="text-left hidden md:block">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-zinc-100 truncate max-w-[110px]">
+                      {user?.name || user?.email}
+                    </div>
+                    <span className="inline-block text-[9px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                      {role}
+                    </span>
+                  </div>
                 </div>
 
+                {/* Patient "My Appointments" CTA */}
                 {role === "PATIENT" && (
                   <Link
                     href="/appointments"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg shadow-xs hover:shadow-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl shadow-xs hover:shadow-sm transition-all active:scale-95"
                   >
                     <CalendarCheck className="w-3.5 h-3.5" />
                     <span>My Appointments</span>
@@ -231,106 +306,178 @@ export default function Header() {
                   </Link>
                 )}
 
+                {/* Staff Go to Portal CTA */}
                 {hasDashboard && role && dashboardRoute[role] && (
                   <Link
                     href={dashboardRoute[role]}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-all active:scale-95"
                   >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>Go to Portal</span>
+                    <LayoutDashboard className="w-3.5 h-3.5" />
+                    <span>Portal</span>
                   </Link>
                 )}
 
+                {/* Logout Button */}
                 <button
                   type="button"
                   onClick={handleLogout}
                   disabled={isLoggingOut}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg border border-rose-200 dark:border-rose-900 transition-all"
+                  title="Sign out securely"
+                  className="p-2 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-slate-200 dark:border-zinc-800 hover:border-rose-200 transition-all active:scale-95 cursor-pointer"
+                  aria-label="Logout"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span>Logout</span>
                 </button>
               </div>
             )}
           </div>
 
-          {/* Mobile menu hamburger */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Mobile Menu Hamburger Button */}
+          <div className="lg:hidden flex items-center gap-2">
+            {!isLoading && data && role === "PATIENT" && (
+              <Link
+                href="/appointments"
+                className="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-white bg-blue-600 rounded-lg shadow-xs"
+              >
+                <CalendarCheck className="w-3 h-3" />
+                <span>Appointments ({bookedCount})</span>
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              aria-label="Toggle navigation"
+              className="p-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-all active:scale-95"
+              aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5 text-slate-900 dark:text-white" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5 text-slate-900 dark:text-white" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Mobile menu dropdown */}
+        {/* 3. Mobile Navigation Drawer (Classy Full-Featured Sheet) */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-4 space-y-3">
-            <nav className="flex flex-col space-y-2">
-              {routes.map((route) => (
-                <Link
-                  key={route.url}
-                  href={route.url}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 text-sm font-medium rounded-lg flex items-center justify-between ${
-                    route.isHighlight
-                      ? "text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 font-bold"
-                      : "text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    {route.isHighlight && (
-                      <CalendarCheck className="w-4 h-4 text-blue-600" />
-                    )}
-                    <span>{route.name}</span>
+          <div className="lg:hidden border-t border-slate-200/90 dark:border-zinc-800/90 backdrop-blur-2xl bg-white/98 dark:bg-zinc-950/98 px-4 py-5 space-y-4 shadow-xl animate-in slide-in-from-top-2 duration-200">
+            {/* User Profile Card on Mobile (if logged in) */}
+            {user && (
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-cyan-50/80 dark:from-zinc-900 dark:to-zinc-850 border border-blue-200/60 dark:border-zinc-800 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
+                    {userInitials}
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
                   </div>
-                  {route.badge !== undefined && (
-                    <span className="px-1.5 py-0.2 text-[10px] font-black rounded-full bg-blue-600 text-white">
-                      {route.badge}
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                      {user.name || user.email}
+                    </h4>
+                    <span className="inline-block px-1.5 py-0.2 rounded-full text-[9px] font-black bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                      {role}
                     </span>
-                  )}
-                </Link>
-              ))}
+                  </div>
+                </div>
+
+                {role === "PATIENT" ? (
+                  <Link
+                    href="/appointments"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-xs"
+                  >
+                    My Bookings ({bookedCount})
+                  </Link>
+                ) : hasDashboard && role && dashboardRoute[role] ? (
+                  <Link
+                    href={dashboardRoute[role]}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-xs"
+                  >
+                    Portal
+                  </Link>
+                ) : null}
+              </div>
+            )}
+
+            {/* Mobile Nav Links */}
+            <nav className="flex flex-col space-y-1">
+              {routes.map((route) => {
+                const Icon = route.icon;
+                const isActive =
+                  route.url === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(route.url);
+
+                return (
+                  <Link
+                    key={route.url}
+                    href={route.url}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
+                      route.isHighlight
+                        ? "text-blue-600 dark:text-blue-400 bg-blue-50/90 dark:bg-blue-950/40 font-bold border border-blue-200/80 dark:border-blue-900/60"
+                        : isActive
+                          ? "text-blue-600 dark:text-blue-400 bg-slate-100 dark:bg-zinc-800 font-bold"
+                          : "text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Icon
+                        className={`w-4 h-4 ${route.isHighlight ? "text-blue-600" : "text-slate-500 dark:text-zinc-400"}`}
+                      />
+                      <span>{route.name}</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      {route.badge !== undefined && (
+                        <span className="px-2 py-0.5 text-[10px] font-black rounded-full bg-blue-600 text-white">
+                          {route.badge}
+                        </span>
+                      )}
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                    </div>
+                  </Link>
+                );
+              })}
+
               {hasDashboard && role && dashboardRoute[role] && (
                 <Link
                   href={dashboardRoute[role]}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 text-sm font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/40 rounded-lg"
+                  className="px-3.5 py-2.5 text-xs font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/40 rounded-xl flex items-center justify-between"
                 >
-                  Dashboard ({role})
+                  <div className="flex items-center gap-2.5">
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span>Go to Staff Portal</span>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               )}
             </nav>
 
-            <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-2">
+            {/* Mobile Actions Bottom */}
+            <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex flex-col gap-2">
               {!data ? (
                 <>
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full text-center py-2 text-sm font-medium border border-zinc-300 dark:border-zinc-700 rounded-lg"
+                    className="w-full text-center py-2.5 text-xs font-bold border border-slate-200 dark:border-zinc-700 rounded-xl text-slate-800 dark:text-zinc-200 hover:bg-slate-50 transition-colors"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full text-center py-2 text-sm font-medium bg-blue-600 text-white rounded-lg shadow-sm"
+                    className="w-full text-center py-2.5 text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-xs"
                   >
                     Register as Patient
                   </Link>
                   <Link
                     href="/apply"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full text-center py-2 text-sm font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-lg"
+                    className="w-full text-center py-2.5 text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 rounded-xl"
                   >
                     Apply as Doctor
                   </Link>
@@ -342,9 +489,11 @@ export default function Header() {
                     setMobileMenuOpen(false);
                     handleLogout();
                   }}
-                  className="w-full py-2 text-sm font-medium text-rose-600 border border-rose-200 rounded-lg"
+                  disabled={isLoggingOut}
+                  className="w-full py-2.5 text-xs font-bold text-rose-600 bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-xl transition-colors flex items-center justify-center gap-2"
                 >
-                  Logout
+                  <LogOut className="w-4 h-4" />
+                  <span>Logout from Account</span>
                 </button>
               )}
             </div>
