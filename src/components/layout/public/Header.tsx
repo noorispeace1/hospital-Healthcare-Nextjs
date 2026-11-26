@@ -274,21 +274,34 @@ export default function Header() {
 
             {!isLoading && data && (
               <div className="flex items-center gap-2.5">
-                {/* User Profile Pill */}
-                <div className="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800">
-                  <div className="relative w-7 h-7 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-[11px] flex items-center justify-center flex-shrink-0 shadow-xs">
-                    {userInitials}
+                {/* User Profile Pill - Clickable for everyone to view/edit profile */}
+                <Link
+                  href="/profile"
+                  title="View & Edit Profile"
+                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 transition-all duration-200 cursor-pointer group shadow-2xs"
+                >
+                  <div className="relative w-7 h-7 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-[11px] flex items-center justify-center flex-shrink-0 shadow-xs overflow-hidden">
+                    {user?.imageUrl ? (
+                      // biome-ignore lint/a11y/useAltText: profile photo
+                      // biome-ignore lint/performance/noImgElement: dynamic user avatar
+                      <img
+                        src={user.imageUrl}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      userInitials
+                    )}
                     <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-900" />
                   </div>
                   <div className="text-left hidden md:block">
-                    <div className="text-[11px] font-bold text-slate-900 dark:text-zinc-100 truncate max-w-[110px]">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-zinc-100 truncate max-w-[110px] group-hover:text-blue-600 transition-colors">
                       {user?.name || user?.email}
                     </div>
                     <span className="inline-block text-[9px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">
                       {role}
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 {/* Patient "My Appointments" CTA */}
                 {role === "PATIENT" && (
@@ -365,20 +378,33 @@ export default function Header() {
             {/* User Profile Card on Mobile (if logged in) */}
             {user && (
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-cyan-50/80 dark:from-zinc-900 dark:to-zinc-850 border border-blue-200/60 dark:border-zinc-800 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
-                    {userInitials}
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 group flex-1"
+                >
+                  <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 shadow-xs overflow-hidden">
+                    {user?.imageUrl ? (
+                      // biome-ignore lint/a11y/useAltText: profile photo
+                      // biome-ignore lint/performance/noImgElement: dynamic user avatar
+                      <img
+                        src={user.imageUrl}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      userInitials
+                    )}
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">
                       {user.name || user.email}
                     </h4>
                     <span className="inline-block px-1.5 py-0.2 rounded-full text-[9px] font-black bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                      {role}
+                      {role} • View Profile
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 {role === "PATIENT" ? (
                   <Link
