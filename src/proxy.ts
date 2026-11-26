@@ -1,23 +1,27 @@
-import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get("accessToken")?.value;
   const { pathname } = request.nextUrl;
 
-  const authRoutes = [
-    "/login",
-    "/register",
-    "/apply",
-  ];
+  const authRoutes = ["/login", "/register", "/apply"];
 
   const isAuthRoute = authRoutes.some(
-    (route) => pathname === route || pathname.startsWith(route + "/")
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
   );
 
-  const protectedRoutes = ["/admin", "/doctor", "/patient", "/checkout", "/slots"];
+  const protectedRoutes = [
+    "/admin",
+    "/doctor",
+    "/patient",
+    "/checkout",
+    "/slots",
+    "/profile",
+    "/appointments",
+  ];
   const isProtectedRoute = protectedRoutes.some(
-    (route) => pathname === route || pathname.startsWith(route + "/")
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
   );
 
   // 1. If logged in and visits login/register/apply -> hide them and redirect to home "/"
@@ -42,6 +46,8 @@ export const config = {
     "/patient/:path*",
     "/checkout/:path*",
     "/slots/:path*",
+    "/profile/:path*",
+    "/appointments/:path*",
     "/login",
     "/register/:path*",
     "/apply/:path*",
