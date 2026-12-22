@@ -58,11 +58,11 @@ export default function LoginForm() {
           });
           const role = res?.data?.user?.role;
           if (role === "SUPER_ADMIN" || role === "ADMIN") {
-            router.push("/admin");
+            window.location.href = "/admin";
           } else if (role === "DOCTOR") {
-            router.push("/doctor");
+            window.location.href = "/doctor";
           } else {
-            router.push("/");
+            window.location.href = "/";
           }
         },
         onError: (err) => {

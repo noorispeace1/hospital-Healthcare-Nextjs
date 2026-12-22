@@ -1,18 +1,34 @@
 "use client";
 
+import { GoogleLogin } from "@react-oauth/google";
 import { useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
-import { GoogleLogin } from "@react-oauth/google";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import { useGoogleOAuth } from "@/hooks";
 
 export default function GoogleLoginComponent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { mutate: googleLogin, isPending } = useGoogleOAuth();
   const redirectParam = searchParams.get("redirect");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [buttonWidth, setButtonWidth] = useState(360);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      if (containerRef.current) {
+        const measured = Math.floor(containerRef.current.clientWidth);
+        if (measured > 0) {
+          setButtonWidth(Math.min(400, Math.max(220, measured)));
+        }
+      }
+    };
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
 
   const handleGoogleSuccess = (credentialResponse: { credential?: string }) => {
     const idToken = credentialResponse.credential;
@@ -32,25 +48,27 @@ export default function GoogleLoginComponent() {
         onSuccess: async (res: any) => {
           toast.add({
             title: "Signed in with Google",
-            description: "Welcome back to Sync Healthcare",
+            description: "Redirecting to your dashboard...",
             type: "success",
           });
           await queryClient.invalidateQueries({ queryKey: ["user"] });
-          router.refresh();
+
           const role = res?.data?.user?.role;
+          let target = "/";
           if (role === "SUPER_ADMIN" || role === "ADMIN") {
-            router.push("/admin");
+            target = "/admin";
           } else if (role === "DOCTOR") {
-            router.push("/doctor");
-          } else {
-            router.push(
-              redirectParam &&
-                redirectParam.startsWith("/") &&
-                !redirectParam.startsWith("/patient")
-                ? redirectParam
-                : "/",
-            );
+            target = "/doctor";
+          } else if (
+            redirectParam &&
+            redirectParam.startsWith("/") &&
+            !redirectParam.startsWith("/patient")
+          ) {
+            target = redirectParam;
           }
+
+          // Full navigation so Next.js proxy.ts immediately sees the fresh auth cookie
+          window.location.href = target;
         },
         onError: (err: any) => {
           const msg =
@@ -72,26 +90,25 @@ export default function GoogleLoginComponent() {
     toast.add({
       title: "Google Sign-In Failed",
       description:
-        "Could not connect to Google. Please allow popups and try again.",
+        "Google popup could not complete. Check Authorized JavaScript origins & Test Users in Google Cloud Console.",
       type: "error",
     });
   };
 
   return (
-    <div className="relative w-full">
-      <div className="flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white p-1 shadow-md shadow-black/20 transition-all hover:border-[#14b8a6]/70 hover:shadow-[#14b8a6]/15">
-        <div className="flex w-full justify-center [color-scheme:light]">
-          <GoogleLogin
-            theme="outline"
-            shape="rectangular"
-            size="large"
-            text="continue_with"
-            logo_alignment="center"
-            width="320"
-            onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError}
-          />
-        </div>
+    <div ref={containerRef} className="relative w-full">
+      <div className="flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-transparent shadow-md shadow-black/20 transition-all hover:border-[#14b8a6]/70 [color-scheme:light]">
+        <GoogleLogin
+          key={buttonWidth}
+          theme="outline"
+          shape="rectangular"
+          size="large"
+          text="continue_with"
+          logo_alignment="center"
+          width={String(buttonWidth)}
+          onSuccess={handleGoogleSuccess}
+          onError={handleGoogleError}
+        />
       </div>
 
       {isPending && (
