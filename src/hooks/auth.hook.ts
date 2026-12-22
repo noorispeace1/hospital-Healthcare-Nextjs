@@ -1,4 +1,3 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   changePassword,
   deleteAccount,
@@ -11,16 +10,27 @@ import {
   userRegistration,
   verifyAccount,
 } from "@/api";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+const USER_QUERY_KEY = ["user"] as const;
 
 export function useLogin() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: userLogin,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY });
+    },
   });
 }
 
 export function useVerifyAccount() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: verifyAccount,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY });
+    },
   });
 }
 
@@ -31,20 +41,28 @@ export function useRegistration() {
 }
 
 export function useLogout() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: userLogout,
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: USER_QUERY_KEY });
+    },
   });
 }
 
 export function useGoogleOAuth() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: googleOAuth,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY });
+    },
   });
 }
 
 export function useGetMe() {
   return useQuery({
-    queryKey: ["user"],
+    queryKey: USER_QUERY_KEY,
     queryFn: getMe,
     retry: false,
     staleTime: 60 * 1000,
@@ -57,7 +75,7 @@ export function useUpdateProfile() {
   return useMutation({
     mutationFn: updateProfile,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY });
     },
   });
 }
@@ -73,7 +91,7 @@ export function useDeleteAccount() {
   return useMutation({
     mutationFn: deleteAccount,
     onSuccess: () => {
-      queryClient.removeQueries({ queryKey: ["user"] });
+      queryClient.removeQueries({ queryKey: USER_QUERY_KEY });
     },
   });
 }
@@ -83,7 +101,7 @@ export function useUploadProfileImage() {
   return useMutation({
     mutationFn: uploadProfileImage,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEY });
     },
   });
 }

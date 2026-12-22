@@ -28,7 +28,7 @@ export default function GoogleLoginComponent() {
     googleLogin(
       { idToken },
       {
-        onSuccess: async () => {
+        onSuccess: async (res: any) => {
           toast.add({
             title: "Logged in Successfully",
             description: "Welcome back",
@@ -36,19 +36,30 @@ export default function GoogleLoginComponent() {
           });
           await queryClient.invalidateQueries({ queryKey: ["user"] });
           router.refresh();
-          router.push(
-            redirectParam &&
-              redirectParam.startsWith("/") &&
-              !redirectParam.startsWith("/patient")
-              ? redirectParam
-              : "/",
-          );
+          const role = res?.data?.user?.role;
+          if (role === "SUPER_ADMIN" || role === "ADMIN") {
+            router.push("/admin");
+          } else if (role === "DOCTOR") {
+            router.push("/doctor");
+          } else {
+            router.push(
+              redirectParam &&
+                redirectParam.startsWith("/") &&
+                !redirectParam.startsWith("/patient")
+                ? redirectParam
+                : "/",
+            );
+          }
         },
-        onError: (err) => {
+        onError: (err: any) => {
+          const msg =
+            err?.data?.message ||
+            err?.response?._data?.message ||
+            err?.message ||
+            "Something went wrong. Please try again";
           toast.add({
             title: "Google OAuth Failed",
-            description:
-              err.message || "Something went wrong. Please try again",
+            description: msg,
             type: "error",
           });
         },

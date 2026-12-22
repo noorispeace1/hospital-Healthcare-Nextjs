@@ -19,9 +19,9 @@ export default function Footer() {
   const isLoggedIn = Boolean(data?.data);
 
   return (
-    <footer className="w-full bg-zinc-950 text-zinc-300 border-t border-zinc-800">
+    <footer className="w-full bg-[#071a2b] text-white/80 border-t border-white/10">
       {/* Top Banner / Fast Booking Hotline */}
-      <div className="border-b border-zinc-800/80 bg-gradient-to-r from-blue-950/40 via-zinc-950 to-indigo-950/40 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="border-b border-white/10 bg-[#071a2b] py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
@@ -47,7 +47,7 @@ export default function Footer() {
             </a>
             <Link
               href={isLoggedIn ? "/doctors" : "/register"}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0d9488] text-white font-semibold text-sm transition-all shadow-md"
             >
               <span>
                 {isLoggedIn ? "Browse Doctors" : "Book Appointment Now"}
@@ -68,7 +68,7 @@ export default function Footer() {
                 <Logo />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-black bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
+                <span className="text-2xl font-black text-[#14b8a6]">
                   Sync
                 </span>
                 <span className="text-2xl font-bold text-white">

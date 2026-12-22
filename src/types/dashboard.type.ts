@@ -41,6 +41,8 @@ export interface DoctorItem {
   rejectionReason?: string;
   createdAt: string;
   user?: {
+    id?: string;
+    status?: "ACTIVE" | "BLOCKED" | "DELETED";
     emailVerified: boolean;
     imageUrl?: string;
   };

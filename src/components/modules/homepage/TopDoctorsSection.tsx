@@ -39,7 +39,7 @@ export default function TopDoctorsSection() {
   return (
     <section
       id="doctors"
-      className="relative w-full bg-[#273a54] text-white py-20 sm:py-24 lg:py-28 overflow-hidden lg:[clip-path:polygon(0_36px,50%_0,100%_36px,100%_calc(100%-36px),50%_100%,0_calc(100%-36px))]"
+      className="relative w-full bg-[#071a2b] text-white py-20 sm:py-24 border-t border-white/10 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -59,7 +59,7 @@ export default function TopDoctorsSection() {
             <Link
               key={dept.id}
               href={dept.link}
-              className="group bg-white text-zinc-900 shadow-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 rounded-none cursor-pointer"
+              className="group bg-white/5 border border-white/10 hover:border-[#14b8a6]/60 text-white shadow-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 rounded-2xl cursor-pointer"
             >
               {/* Department Image */}
               <div className="relative w-full aspect-[4/3] overflow-hidden bg-zinc-100">
@@ -75,15 +75,15 @@ export default function TopDoctorsSection() {
 
               {/* Department & Doctor Info */}
               <div className="p-5 text-center flex flex-col items-center justify-center flex-grow">
-                <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-zinc-900 group-hover:text-[#2699fb] transition-colors">
+                <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white group-hover:text-[#14b8a6] transition-colors">
                   {dept.name}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-zinc-500 font-normal mt-1">
+                <p className="text-xs sm:text-[13px] text-white/70 font-normal mt-1">
                   {dept.leadDoctor}
                 </p>
 
-                {/* Sky-Blue Accent Tab */}
-                <div className="w-12 h-1 bg-[#2699fb] mt-3 group-hover:w-20 transition-all duration-300" />
+                {/* Teal Accent Tab */}
+                <div className="w-12 h-1 bg-[#14b8a6] mt-3 group-hover:w-20 transition-all duration-300 rounded-full" />
               </div>
             </Link>
           ))}
@@ -113,7 +113,7 @@ export default function TopDoctorsSection() {
             <div className="mt-6 sm:mt-8">
               <Link
                 href="/about-us"
-                className="w-full inline-flex items-center justify-center gap-3 py-3.5 px-4 bg-[#2699fb] hover:bg-[#1588e6] active:bg-[#0b77cf] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-lg hover:shadow-sky-500/20 active:scale-98"
+                className="w-full inline-flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-[#0284c7] hover:bg-[#0d9488] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-lg"
               >
                 {/* Organization Chart Icon (1 box top, 3 boxes bottom) */}
                 <svg

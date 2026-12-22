@@ -33,6 +33,22 @@ export function approveDoctor(payload: {
   });
 }
 
+export function updateDoctorStatus(payload: {
+  doctorId: string;
+  status: "ACTIVE" | "BLOCKED";
+}) {
+  return apiClient(`/doctor/status/${payload.doctorId}`, {
+    method: "PATCH",
+    body: { status: payload.status },
+  });
+}
+
+export function deleteDoctor(doctorId: string) {
+  return apiClient(`/doctor/${doctorId}`, {
+    method: "DELETE",
+  });
+}
+
 export function getAllAppointments(params?: {
   page?: number;
   limit?: number;

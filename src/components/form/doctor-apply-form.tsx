@@ -145,11 +145,15 @@ export default function DoctorApplyForm() {
             });
             router.push(`/apply/verify-account?${params.toString()}`);
           },
-          onError: (err) => {
+          onError: (err: any) => {
+            const message =
+              err?.data?.message ||
+              err?.response?._data?.message ||
+              err?.message ||
+              "Something went wrong. Please try again";
             toast.add({
               title: "Application failure",
-              description:
-                err.message || "Something went wrong. Please try again",
+              description: message,
               type: "error",
             });
           },

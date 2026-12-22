@@ -4,6 +4,7 @@ import { Calendar, Search, Star, UserCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import Pagination from "@/components/ui/DataPagination";
 import { doctorsData } from "@/data/doctors-data";
 
 const specialtyTabs = [
@@ -21,6 +22,8 @@ const specialtyTabs = [
 export default function SpecialistPage() {
   const [activeTab, setActiveTab] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
 
   const filteredDoctors = doctorsData.filter((doc) => {
     const matchesTab =
@@ -36,6 +39,11 @@ export default function SpecialistPage() {
 
     return matchesTab && matchesSearch;
   });
+
+  const paginatedDoctors = filteredDoctors.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
 
   return (
     <div className="relative w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 py-12 sm:py-16 overflow-hidden">
@@ -106,7 +114,10 @@ export default function SpecialistPage() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder="Search specialist doctor by name or specialty..."
                 className="w-full text-xs sm:text-sm bg-transparent outline-none pl-3 pr-2 text-zinc-800 dark:text-zinc-200 placeholder-zinc-400"
               />
@@ -132,7 +143,10 @@ export default function SpecialistPage() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setCurrentPage(1);
+                    }}
                     className={`relative py-3.5 px-4 sm:px-6 text-[11px] sm:text-xs font-bold tracking-wider uppercase whitespace-nowrap transition-all duration-200 cursor-pointer text-center flex-1 ${
                       isActive
                         ? "text-[#00acc1] dark:text-cyan-400 bg-cyan-50/50 dark:bg-cyan-950/30"
@@ -172,8 +186,9 @@ export default function SpecialistPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 items-stretch">
-            {filteredDoctors.map((doc, idx) => {
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+              {paginatedDoctors.map((doc, idx) => {
               const isDefaultHighlighted = idx === 1; // 2nd card has the appointment button like screenshot
 
               return (
@@ -249,8 +264,17 @@ export default function SpecialistPage() {
                   </div>
                 </div>
               );
-            })}
-          </div>
+              })}
+            </div>
+            <Pagination
+              currentPage={currentPage}
+              totalItems={filteredDoctors.length}
+              itemsPerPage={ITEMS_PER_PAGE}
+              onPageChange={setCurrentPage}
+              variant="light"
+              label="specialists"
+            />
+          </>
         )}
 
         {/* 4. Bottom Trust & Statistics Strip */}

@@ -1,5 +1,17 @@
 "use client";
 
+import {
+  Ban,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Trash2,
+  XCircle,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,27 +22,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useApproveDoctor } from "@/hooks";
 import { toast } from "@/components/ui/toast";
-import type { DoctorItem } from "@/types/dashboard.type";
 import {
-  CheckCircle2,
-  XCircle,
-  FileText,
-  Mail,
-  Phone,
-  MapPin,
-  Award,
-  Clock,
-  ExternalLink,
-} from "lucide-react";
+  useApproveDoctor,
+  useDeleteDoctor,
+  useUpdateDoctorStatus,
+} from "@/hooks";
+import type { DoctorItem } from "@/types/dashboard.type";
 
 export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
   const [open, setOpen] = useState(false);
   const [isRejecting, setIsRejecting] = useState(false);
   const [rejectionReason, setRejectionReason] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
-  const { mutate: reviewDoctor, isPending } = useApproveDoctor();
+  const { mutate: reviewDoctor, isPending: isReviewing } = useApproveDoctor();
+  const { mutate: toggleStatus, isPending: isUpdatingStatus } =
+    useUpdateDoctorStatus();
+  const { mutate: removeDoctor, isPending: isDeleting } = useDeleteDoctor();
+
+  const isBanned = doctor.user?.status === "BLOCKED";
+  const isBusy = isReviewing || isUpdatingStatus || isDeleting;
 
   const handleApprove = () => {
     reviewDoctor(
@@ -47,11 +59,12 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
         onError: (err: any) => {
           toast.add({
             title: "Approval Failed",
-            description: err?.message || "Failed to approve doctor.",
+            description:
+              err?.data?.message || err?.message || "Failed to approve doctor.",
             type: "error",
           });
         },
-      }
+      },
     );
   };
 
@@ -84,12 +97,60 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
         onError: (err: any) => {
           toast.add({
             title: "Rejection Failed",
-            description: err?.message || "Failed to reject doctor.",
+            description:
+              err?.data?.message || err?.message || "Failed to reject doctor.",
             type: "error",
           });
         },
-      }
+      },
     );
+  };
+
+  const handleBanToggle = () => {
+    const nextStatus = isBanned ? "ACTIVE" : "BLOCKED";
+    toggleStatus(
+      { doctorId: doctor.id, status: nextStatus },
+      {
+        onSuccess: () => {
+          toast.add({
+            title: isBanned ? "Doctor Unbanned" : "Doctor Banned",
+            description: isBanned
+              ? `${doctor.name}'s account has been restored to ACTIVE.`
+              : `${doctor.name} has been banned and cannot log in.`,
+            type: "success",
+          });
+        },
+        onError: (err: any) => {
+          toast.add({
+            title: "Action Failed",
+            description:
+              err?.data?.message || err?.message || "Failed to update status.",
+            type: "error",
+          });
+        },
+      },
+    );
+  };
+
+  const handleDelete = () => {
+    removeDoctor(doctor.id, {
+      onSuccess: () => {
+        toast.add({
+          title: "Doctor Deleted",
+          description: `${doctor.name} has been permanently removed from the platform.`,
+          type: "success",
+        });
+        setOpen(false);
+      },
+      onError: (err: any) => {
+        toast.add({
+          title: "Delete Failed",
+          description:
+            err?.data?.message || err?.message || "Failed to delete doctor.",
+          type: "error",
+        });
+      },
+    });
   };
 
   return (
@@ -103,27 +164,32 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
           />
         }
       >
-        Review
+        Manage
       </SheetTrigger>
       <SheetContent className="overflow-y-auto max-w-lg w-full p-6 space-y-6">
         <SheetHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 flex-wrap">
             <span
               className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                 doctor.verificationStatus === "APPROVED"
                   ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                   : doctor.verificationStatus === "REJECTED"
-                  ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
-                  : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                    ? "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+                    : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
               }`}
             >
               {doctor.verificationStatus}
             </span>
+            {isBanned && (
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-600 text-white">
+                BANNED
+              </span>
+            )}
           </div>
           <SheetTitle className="text-xl font-bold">{doctor.name}</SheetTitle>
           <SheetDescription className="text-xs text-zinc-500">
-            BMDC: <strong className="font-mono">{doctor.licenseNumber}</strong> • Registered{" "}
-            {new Date(doctor.createdAt).toLocaleDateString()}
+            BMDC: <strong className="font-mono">{doctor.licenseNumber}</strong>{" "}
+            • Registered {new Date(doctor.createdAt).toLocaleDateString()}
           </SheetDescription>
         </SheetHeader>
 
@@ -145,7 +211,9 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
             <div>
               <span className="text-zinc-400 block">Consultation Fee</span>
               <strong className="text-zinc-800 dark:text-zinc-200 text-sm font-semibold">
-                {doctor.consultationFee ? `${doctor.consultationFee} BDT` : "Not set"}
+                {doctor.consultationFee
+                  ? `${doctor.consultationFee} BDT`
+                  : "Not set"}
               </strong>
             </div>
             <div>
@@ -207,17 +275,20 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
             )}
           </div>
 
-          {/* Rejection notice if previously rejected */}
           {doctor.rejectionReason && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-lg text-rose-800 dark:text-rose-300">
-              <strong>Previous Rejection Reason:</strong> {doctor.rejectionReason}
+              <strong>Previous Rejection Reason:</strong>{" "}
+              {doctor.rejectionReason}
             </div>
           )}
         </div>
 
-        {/* Action Buttons for PENDING applications */}
+        {/* Approval Controls for PENDING applications */}
         {doctor.verificationStatus === "PENDING" && (
           <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+              Verification Decision
+            </span>
             {isRejecting ? (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
@@ -234,7 +305,7 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
                   <Button
                     size="sm"
                     variant="destructive"
-                    disabled={isPending}
+                    disabled={isBusy}
                     onClick={handleReject}
                     className="w-full text-xs"
                   >
@@ -254,7 +325,7 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
               <div className="flex gap-3">
                 <Button
                   size="sm"
-                  disabled={isPending}
+                  disabled={isBusy}
                   onClick={handleApprove}
                   className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
                 >
@@ -264,7 +335,7 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
                 <Button
                   size="sm"
                   variant="outline"
-                  disabled={isPending}
+                  disabled={isBusy}
                   onClick={() => setIsRejecting(true)}
                   className="text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold border-rose-200 flex items-center justify-center gap-1.5"
                 >
@@ -275,6 +346,76 @@ export default function DoctorReviewSheet({ doctor }: { doctor: DoctorItem }) {
             )}
           </div>
         )}
+
+        {/* Admin / Super Admin Account Controls (Ban / Unban & Delete) */}
+        <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+            Admin Account Control
+          </span>
+          <div className="flex flex-col gap-2.5">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={isBusy}
+              onClick={handleBanToggle}
+              className={`w-full text-xs font-semibold flex items-center justify-center gap-1.5 ${
+                isBanned
+                  ? "border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30"
+                  : "border-amber-300 text-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/30"
+              }`}
+            >
+              {isBanned ? (
+                <>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Unban Doctor Account</span>
+                </>
+              ) : (
+                <>
+                  <Ban className="w-4 h-4" />
+                  <span>Ban / Suspend Doctor</span>
+                </>
+              )}
+            </Button>
+
+            {confirmDelete ? (
+              <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-2">
+                <p className="text-xs font-semibold text-rose-700 dark:text-rose-300">
+                  Are you sure you want to delete {doctor.name}?
+                </p>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    disabled={isBusy}
+                    onClick={handleDelete}
+                    className="flex-1 text-xs"
+                  >
+                    Yes, Delete Doctor
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setConfirmDelete(false)}
+                    className="text-xs"
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={isBusy}
+                onClick={() => setConfirmDelete(true)}
+                className="w-full border-rose-200 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold flex items-center justify-center gap-1.5"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>Delete Doctor</span>
+              </Button>
+            )}
+          </div>
+        </div>
       </SheetContent>
     </Sheet>
   );

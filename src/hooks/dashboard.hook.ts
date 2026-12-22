@@ -1,6 +1,7 @@
 import {
   approveDoctor,
   createSchedule,
+  deleteDoctor,
   deleteSchedule,
   getAdminAnalytics,
   getAllAppointments,
@@ -13,6 +14,7 @@ import {
   publishSchedule,
   updateAppointmentStatus,
   updateDoctorProfile,
+  updateDoctorStatus,
 } from "@/api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -40,6 +42,28 @@ export function useApproveDoctor() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: approveDoctor,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-doctors"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-analytics"] });
+    },
+  });
+}
+
+export function useUpdateDoctorStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateDoctorStatus,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-doctors"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-analytics"] });
+    },
+  });
+}
+
+export function useDeleteDoctor() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteDoctor,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-doctors"] });
       queryClient.invalidateQueries({ queryKey: ["admin-analytics"] });

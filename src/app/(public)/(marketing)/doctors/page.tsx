@@ -3,6 +3,7 @@
 import {
   Activity,
   ArrowRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -17,8 +18,10 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import PublishedSlotCards from "@/components/modules/slots/PublishedSlotCards";
+import Pagination from "@/components/ui/DataPagination";
 import { doctorsData } from "@/data/doctors-data";
 import { useAvailableTodayDoctors } from "@/hooks";
 
@@ -161,11 +164,36 @@ const departments = [
   "General Medicine",
 ];
 
-export default function DoctorsConsultationPage() {
+function DoctorsConsultationContent() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
   const searchInputId = useId();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedDept, setSelectedDept] = useState("All");
+  const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
+  const [doctorsPage, setDoctorsPage] = useState(1);
+  const [livePage, setLivePage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q !== null) setSearchQuery(q);
+  }, [searchParams]);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(e.target as Node)
+      ) {
+        setSearchDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
 
   const specialistsScrollRef = useRef<HTMLDivElement>(null);
   const offersScrollRef = useRef<HTMLDivElement>(null);
@@ -234,58 +262,130 @@ export default function DoctorsConsultationPage() {
     return matchesSearch && matchesDept;
   });
 
+  // Reset pagination whenever filters change
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset page on filter changes
+  useEffect(() => {
+    setDoctorsPage(1);
+    setLivePage(1);
+  }, [searchQuery, selectedDept]);
+
+  const paginatedLiveDoctors = filteredLiveDoctors.slice(
+    (livePage - 1) * ITEMS_PER_PAGE,
+    livePage * ITEMS_PER_PAGE,
+  );
+  const paginatedDoctors = filteredDoctors.slice(
+    (doctorsPage - 1) * ITEMS_PER_PAGE,
+    doctorsPage * ITEMS_PER_PAGE,
+  );
+
   return (
     <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 pb-20">
-      {/* 1. Header Search Bar (DocTime Inspired Top Quick Search) */}
-      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs sm:sticky sm:top-[72px] z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="flex flex-col md:flex-row items-center gap-3">
-            {/* Search Input */}
-            <div className="relative w-full md:flex-1">
+      {/* 1. Compact Doctor Search & Filter Box (Underline search + boxed department filter) */}
+      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-zinc-700 bg-slate-50/60 dark:bg-zinc-950/60 px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center gap-4">
+            {/* Underline-only Search Input with Logo/Icon & Live Search Dropdown */}
+            <div ref={searchBoxRef} className="relative w-full md:flex-1">
               <label htmlFor={searchInputId} className="sr-only">
                 Search doctor by name, specialty, code, or department
               </label>
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <Search className="w-4 h-4" />
+              <div className="flex items-center gap-2.5 border-b-2 border-slate-300 dark:border-zinc-600 focus-within:border-[#0284c7] transition-colors pb-1.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#0284c7]/10 text-[#0284c7] shrink-0">
+                  <Search className="w-4 h-4" />
+                </span>
+                <input
+                  id={searchInputId}
+                  type="text"
+                  value={searchQuery}
+                  onFocus={() => setSearchDropdownOpen(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchDropdownOpen(true);
+                  }}
+                  placeholder="Search by doctor name, specialty, code or department..."
+                  className="w-full bg-transparent border-0 outline-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSearchDropdownOpen(false);
+                    }}
+                    aria-label="Clear search"
+                    className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
-              <input
-                id={searchInputId}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by doctor name/code or department..."
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all text-slate-900 dark:text-white"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+
+              {/* Instant Live Search Results Preview */}
+              {searchDropdownOpen && searchQuery.trim().length > 0 && (
+                <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 shadow-xl overflow-hidden max-h-72 overflow-y-auto">
+                  {filteredDoctors.length > 0 ||
+                  filteredLiveDoctors.length > 0 ? (
+                    <div className="divide-y divide-slate-100 dark:divide-zinc-800">
+                      {filteredDoctors.slice(0, 6).map((doc) => (
+                        <Link
+                          key={doc.id}
+                          href={`/doctors/${doc.id}`}
+                          onClick={() => setSearchDropdownOpen(false)}
+                          className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                              {doc.name}
+                            </p>
+                            <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                              {doc.specialty} • {doc.degrees}
+                            </p>
+                          </div>
+                          <span className="shrink-0 text-[10px] font-bold text-[#0284c7] bg-[#0284c7]/10 px-2 py-0.5 rounded-full">
+                            ৳{doc.fee}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="px-4 py-3 text-xs text-slate-500 text-center">
+                      No doctors found for &ldquo;{searchQuery}&rdquo;
+                    </p>
+                  )}
+                </div>
               )}
             </div>
 
-            {/* Quick Dept Filter Pills */}
-            <div className="w-full md:w-auto flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
-              {departments.map((dept) => {
-                const isSelected = selectedDept === dept;
-                return (
-                  <button
-                    key={dept}
-                    type="button"
-                    onClick={() => setSelectedDept(dept)}
-                    className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-medium transition-all ${
-                      isSelected
-                        ? "bg-blue-600 text-white shadow-xs"
-                        : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700"
-                    }`}
-                  >
-                    {dept}
-                  </button>
-                );
-              })}
+            {/* Boxed Department Filter Dropdown */}
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="relative w-full md:w-56">
+                <select
+                  aria-label="Filter by department"
+                  value={selectedDept}
+                  onChange={(e) => setSelectedDept(e.target.value)}
+                  className="appearance-none w-full h-10 pl-3.5 pr-9 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs font-semibold text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/20 cursor-pointer transition-all"
+                >
+                  {departments.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept === "All" ? "All Departments" : dept}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+
+              {(searchQuery || selectedDept !== "All") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedDept("All");
+                  }}
+                  className="h-10 px-3 rounded-xl border border-slate-300 dark:border-zinc-700 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:border-[#0284c7] hover:text-[#0284c7] whitespace-nowrap cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -812,7 +912,15 @@ export default function DoctorsConsultationPage() {
                   — Instant bKash Checkout
                 </span>
               </div>
-              <PublishedSlotCards doctors={filteredLiveDoctors} />
+              <PublishedSlotCards doctors={paginatedLiveDoctors} />
+              <Pagination
+                currentPage={livePage}
+                totalItems={filteredLiveDoctors.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                onPageChange={setLivePage}
+                variant="light"
+                label="live doctors"
+              />
             </div>
           )}
 
@@ -838,8 +946,9 @@ export default function DoctorsConsultationPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredDoctors.map((doc) => (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {paginatedDoctors.map((doc) => (
                 <div
                   key={doc.id}
                   className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
@@ -913,11 +1022,34 @@ export default function DoctorsConsultationPage() {
                     </Link>
                   </div>
                 </div>
-              ))}
-            </div>
+                ))}
+              </div>
+              <Pagination
+                currentPage={doctorsPage}
+                totalItems={filteredDoctors.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                onPageChange={setDoctorsPage}
+                variant="light"
+                label="doctors"
+              />
+            </>
           )}
         </section>
       </main>
     </div>
+  );
+}
+
+export default function DoctorsConsultationPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center text-sm text-slate-500">
+          Loading doctors...
+        </div>
+      }
+    >
+      <DoctorsConsultationContent />
+    </Suspense>
   );
 }

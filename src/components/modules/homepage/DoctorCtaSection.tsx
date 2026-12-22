@@ -34,14 +34,14 @@ export default function DoctorCtaSection() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-zinc-900 to-zinc-950 text-white relative overflow-hidden">
-      {/* Background ambient lighting */}
+    <section className="py-20 bg-[#071a2b] text-white border-t border-white/10 relative overflow-hidden">
+      {/* Subtle primary ambient lighting */}
       <div
-        className="absolute -top-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"
+        className="absolute -top-32 -left-32 w-96 h-96 bg-[#0284c7]/15 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"
+        className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#0d9488]/15 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -49,20 +49,18 @@ export default function DoctorCtaSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Text */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14b8a6]/15 border border-[#14b8a6]/35 text-[#14b8a6] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>For Doctors & Medical Specialists</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
               Are You a Qualified Physician?{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
-                Expand Your Practice
-              </span>{" "}
-              with Sync Healthcare.
+              <span className="text-[#14b8a6]">Expand Your Practice</span> with
+              Sync Healthcare.
             </h2>
 
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-white/75 text-sm sm:text-base leading-relaxed">
               Connect with thousands of patients looking for verified medical
               care. Our digital clinic tools take care of appointment scheduling,
               patient records, video teleconsultations, and automated billing.
@@ -71,7 +69,7 @@ export default function DoctorCtaSection() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/apply"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0284c7] hover:bg-[#0d9488] text-white font-bold text-sm shadow-lg transition-all hover:scale-105 active:scale-95"
               >
                 <Stethoscope className="w-4 h-4" />
                 <span>Apply as a Doctor Today</span>
@@ -80,7 +78,7 @@ export default function DoctorCtaSection() {
 
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 text-zinc-200 font-semibold text-sm border border-zinc-700 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-all"
               >
                 <span>Doctor Portal Login</span>
               </Link>
@@ -94,13 +92,13 @@ export default function DoctorCtaSection() {
               return (
                 <div
                   key={perk.title}
-                  className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-blue-500/40 transition-colors space-y-2.5 backdrop-blur-sm"
+                  className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#14b8a6]/50 transition-colors space-y-2.5 backdrop-blur-sm"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#0284c7]/20 border border-[#0284c7]/35 text-[#14b8a6] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-bold text-sm text-white">{perk.title}</h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  <p className="text-xs text-white/70 leading-relaxed">
                     {perk.desc}
                   </p>
                 </div>

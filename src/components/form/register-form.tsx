@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Stethoscope } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -296,6 +296,17 @@ export function RegisterForm() {
           className="font-medium underline underline-offset-4 hover:text-primary"
         >
           Login
+        </Link>
+      </div>
+
+      {/* Become a Doctor CTA */}
+      <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800">
+        <Link
+          href="/apply"
+          className="w-full py-2.5 px-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-950/50 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center justify-center gap-2 transition-all"
+        >
+          <Stethoscope className="w-4 h-4" />
+          <span>Are you a Doctor? Become a Doctor (Apply Now)</span>
         </Link>
       </div>
     </div>

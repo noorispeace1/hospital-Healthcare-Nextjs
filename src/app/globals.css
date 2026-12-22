@@ -131,3 +131,31 @@
     @apply font-sans;
   }
 }
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hospitalMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hospital-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hospitalMarquee 28s linear infinite;
+}
+
+.hospital-marquee-track:hover {
+  animation-play-state: paused;
+}

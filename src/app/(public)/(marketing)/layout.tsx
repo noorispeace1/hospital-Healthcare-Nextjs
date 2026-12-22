@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import MarketingRouteGuard from "@/components/auth/marketing-guard";
 import Footer from "@/components/layout/public/Footer";
 import Header from "@/components/layout/public/Header";
+import PortalSlideSidebar from "@/components/layout/public/PortalSlideSidebar";
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#071a2b]">
+      <PortalSlideSidebar />
       <Header />
       <main className="flex-1">
         <MarketingRouteGuard>{children}</MarketingRouteGuard>
