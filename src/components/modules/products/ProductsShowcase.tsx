@@ -22,146 +22,20 @@ import {
 import Pagination from "@/components/ui/DataPagination";
 
 function ProductArtwork({ product }: { product: PharmaProduct }) {
-  if (product.boxStyle === "tall") {
-    return (
-      <div className="relative flex items-end justify-center w-full h-full pt-4">
-        <div
-          className="w-16 h-28 rounded-md shadow-xl border border-white/70 bg-white flex flex-col justify-between p-2 -rotate-3 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1"
-          style={{
-            background:
-              "linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%)",
-          }}
-        >
-          <div className="flex items-center justify-between">
-            <span
-              className="w-2 h-8 rounded-full"
-              style={{ backgroundColor: product.primaryColor }}
-            />
-            <span
-              className="text-[10px] font-black tracking-tighter leading-none"
-              style={{ color: product.primaryColor }}
-            >
-              {product.code}
-            </span>
-          </div>
-          <div className="space-y-1">
-            <div
-              className="h-1.5 w-full rounded-full"
-              style={{ backgroundColor: product.accentColor }}
-            />
-            <div className="h-1 w-4/5 rounded-full bg-slate-300" />
-            <div className="text-[8px] font-bold text-slate-600 truncate">
-              {product.dosage}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (product.boxStyle === "duo") {
-    return (
-      <div className="relative flex items-end justify-center gap-1.5 w-full h-full pt-6">
-        <div
-          className="w-11 h-24 rounded-md shadow-lg border border-white/80 bg-white p-1.5 flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1"
-          style={{
-            background: "linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%)",
-          }}
-        >
-          <div
-            className="w-full h-2 rounded-xs"
-            style={{ backgroundColor: product.primaryColor }}
-          />
-          <span
-            className="text-[9px] font-black text-center"
-            style={{ color: product.primaryColor }}
-          >
-            {product.code}
-          </span>
-          <div
-            className="w-full h-4 rounded-xs"
-            style={{ backgroundColor: product.accentColor }}
-          />
-        </div>
-        <div className="w-14 h-12 rounded-md shadow-lg border border-white/80 bg-white p-1.5 flex flex-col justify-between transition-transform duration-300 group-hover:translate-y-0.5">
-          <div
-            className="h-1.5 w-3/4 rounded-full"
-            style={{ backgroundColor: product.primaryColor }}
-          />
-          <div className="flex items-center gap-1">
-            <span
-              className="w-3 h-3 rounded-full"
-              style={{ backgroundColor: product.accentColor }}
-            />
-            <span className="h-1 flex-1 rounded-full bg-slate-300" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (product.boxStyle === "box") {
-    return (
-      <div className="relative flex items-end justify-center w-full h-full pt-4">
-        <div className="w-18 h-26 rounded-md shadow-xl border border-white/80 bg-white p-2 flex flex-col justify-between rotate-3 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-0">
-          <div
-            className="h-3 w-full rounded-xs flex items-center px-1.5"
-            style={{ backgroundColor: product.primaryColor }}
-          >
-            <span className="text-[7px] font-bold text-white uppercase tracking-wider">
-              RX
-            </span>
-          </div>
-          <div className="text-center">
-            <div
-              className="text-sm font-black tracking-tight"
-              style={{ color: product.primaryColor }}
-            >
-              {product.code}
-            </div>
-            <div className="text-[7px] font-semibold text-slate-500 uppercase">
-              {product.dosage}
-            </div>
-          </div>
-          <div
-            className="h-2 w-full rounded-full"
-            style={{ backgroundColor: product.accentColor }}
-          />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="relative flex items-end justify-center w-full h-full pt-8">
-      <div className="relative w-24 h-16">
-        <div className="absolute -top-3 left-1 w-16 h-11 rounded-md bg-white border border-white/80 shadow-md p-1.5 flex flex-col justify-between -rotate-6 transition-transform duration-300 group-hover:-rotate-12">
-          <div
-            className="h-1.5 w-full rounded-full"
-            style={{ backgroundColor: product.primaryColor }}
-          />
-          <div className="text-[8px] font-black text-slate-700">
-            {product.code}
-          </div>
-        </div>
-        <div className="absolute bottom-0 right-1 w-18 h-12 rounded-md bg-gradient-to-br from-white to-slate-100 border border-white shadow-xl p-1.5 flex flex-col justify-between transition-transform duration-300 group-hover:translate-x-1">
-          <div
-            className="h-2 w-full rounded-xs"
-            style={{ backgroundColor: product.accentColor }}
-          />
-          <div className="flex items-center justify-between">
-            <span
-              className="text-[9px] font-black"
-              style={{ color: product.primaryColor }}
-            >
-              {product.code}
-            </span>
-            <span className="text-[7px] font-semibold text-slate-500">
-              {product.dosage}
-            </span>
-          </div>
-        </div>
-      </div>
+    <div className="relative h-full w-full overflow-hidden rounded-full bg-[#e0f2fe]">
+      {/* biome-ignore lint/performance/noImgElement: local generated product image */}
+      <img
+        src={product.image}
+        alt={`${product.name} - ${product.dosage}`}
+        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
+      />
+      <span
+        className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-white/60 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow-md backdrop-blur-xs"
+        style={{ backgroundColor: `${product.primaryColor}e6` }}
+      >
+        {product.dosage}
+      </span>
     </div>
   );
 }
@@ -311,11 +185,8 @@ export default function ProductsShowcase({
                 >
                   {/* Glowing Circular Frame */}
                   <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-br from-[#14b8a6] via-[#0284c7] to-[#14b8a6] shadow-[0_0_28px_rgba(20,184,166,0.22)] transition-all duration-300 group-hover:shadow-[0_0_40px_rgba(2,132,199,0.45)] group-hover:-translate-y-1">
-                    <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#e0f2fe] via-[#ccfbf1] to-[#e0f2fe] flex flex-col items-center justify-end pb-4 px-3 relative">
-                      <div className="absolute inset-x-0 bottom-0 h-8 bg-white/60 rounded-t-[50%]" />
-                      <div className="relative z-10 w-full h-full">
-                        <ProductArtwork product={product} />
-                      </div>
+                    <div className="w-full h-full rounded-full overflow-hidden bg-[#e0f2fe]">
+                      <ProductArtwork product={product} />
                     </div>
                   </div>
 
@@ -405,8 +276,8 @@ export default function ProductsShowcase({
             </button>
 
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="w-28 h-28 flex-shrink-0 rounded-full p-1 bg-gradient-to-br from-cyan-300 via-blue-500 to-indigo-400 shadow-lg">
-                <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#bae6fd] to-[#7dd3fc] flex items-end justify-center pb-2 group">
+              <div className="w-28 h-28 flex-shrink-0 rounded-full p-1 bg-gradient-to-br from-[#14b8a6] via-[#0284c7] to-[#14b8a6] shadow-lg">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#e0f2fe] group">
                   <ProductArtwork product={activeProduct} />
                 </div>
               </div>

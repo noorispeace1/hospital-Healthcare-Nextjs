@@ -12,6 +12,7 @@ export interface PharmaProduct {
   primaryColor: string;
   accentColor: string;
   code: string;
+  image: string;
 }
 
 export interface NewsroomItem {
@@ -79,6 +80,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0284c7",
     accentColor: "#facc15",
     code: "AB+",
+    image: "/images/products/suspension-antacid.jpg",
   },
   {
     id: "abicon",
@@ -96,6 +98,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0369a1",
     accentColor: "#fb923c",
     code: "AB",
+    image: "/images/products/suspension-antacid.jpg",
   },
   {
     id: "abicon-max",
@@ -113,6 +116,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0ea5e9",
     accentColor: "#22d3ee",
     code: "MAX",
+    image: "/images/products/sachet-oral.jpg",
   },
   {
     id: "acecard",
@@ -130,6 +134,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#2563eb",
     accentColor: "#f59e0b",
     code: "AC",
+    image: "/images/products/tablet-cardiac.jpg",
   },
   {
     id: "amlocard",
@@ -147,6 +152,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#1d4ed8",
     accentColor: "#38bdf8",
     code: "AM",
+    image: "/images/products/tablet-cardiac.jpg",
   },
   {
     id: "pantosync-40",
@@ -164,6 +170,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#4f46e5",
     accentColor: "#2dd4bf",
     code: "P40",
+    image: "/images/products/tablet-gastro.jpg",
   },
   {
     id: "azithrosync",
@@ -181,6 +188,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0f766e",
     accentColor: "#5eead4",
     code: "AZ",
+    image: "/images/products/capsule-rx.jpg",
   },
   {
     id: "calcicare-d",
@@ -198,6 +206,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0284c7",
     accentColor: "#14b8a6",
     code: "CD3",
+    image: "/images/products/supplement-bottle.jpg",
   },
   {
     id: "montesync-10",
@@ -215,6 +224,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0d9488",
     accentColor: "#38bdf8",
     code: "MS",
+    image: "/images/products/tablet-gastro.jpg",
   },
   {
     id: "esosync-20",
@@ -232,6 +242,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0284c7",
     accentColor: "#2dd4bf",
     code: "ES",
+    image: "/images/products/capsule-rx.jpg",
   },
   {
     id: "cefurosync-500",
@@ -249,6 +260,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0d9488",
     accentColor: "#0284c7",
     code: "CF",
+    image: "/images/products/tablet-gastro.jpg",
   },
   {
     id: "vitasync-zinc",
@@ -266,6 +278,7 @@ export const PHARMA_PRODUCTS: PharmaProduct[] = [
     primaryColor: "#0284c7",
     accentColor: "#14b8a6",
     code: "VZ",
+    image: "/images/products/supplement-bottle.jpg",
   },
 ];
 
