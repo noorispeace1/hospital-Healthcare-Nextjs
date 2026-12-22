@@ -20,10 +20,28 @@ export default function LoginForm() {
 
   const { data: meData } = useGetMe();
 
+  const getSafeRedirect = () => {
+    if (typeof window === "undefined") return "";
+    const raw = new URLSearchParams(window.location.search).get("redirect");
+    if (
+      raw &&
+      raw.startsWith("/") &&
+      !raw.startsWith("//") &&
+      !raw.startsWith("/login") &&
+      !raw.startsWith("/register")
+    ) {
+      return raw;
+    }
+    return "";
+  };
+
   useEffect(() => {
     if (meData?.data) {
       const role = meData.data.role;
-      if (role === "SUPER_ADMIN" || role === "ADMIN") {
+      const next = getSafeRedirect();
+      if (next) {
+        window.location.href = next;
+      } else if (role === "SUPER_ADMIN" || role === "ADMIN") {
         router.replace("/admin");
       } else if (role === "DOCTOR") {
         router.replace("/doctor");
@@ -57,7 +75,10 @@ export default function LoginForm() {
             type: "success",
           });
           const role = res?.data?.user?.role;
-          if (role === "SUPER_ADMIN" || role === "ADMIN") {
+          const next = getSafeRedirect();
+          if (next) {
+            window.location.href = next;
+          } else if (role === "SUPER_ADMIN" || role === "ADMIN") {
             window.location.href = "/admin";
           } else if (role === "DOCTOR") {
             window.location.href = "/doctor";

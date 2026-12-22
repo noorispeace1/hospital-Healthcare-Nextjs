@@ -1,11 +1,11 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
+import { type ReactNode, useEffect } from "react";
 import { useGetMe } from "@/hooks";
-import { useRouter } from "next/navigation";
-import { ReactNode, useEffect } from "react";
-import AuthLoading from "./auth-loading";
-import { UserRole } from "@/types";
+import type { UserRole } from "@/types";
 import AccessDenied from "./access-denied";
+import AuthLoading from "./auth-loading";
 
 interface IProps {
   children: ReactNode;
@@ -14,28 +14,29 @@ interface IProps {
 
 export default function RoleGuard({ children, roles }: IProps) {
   const router = useRouter();
+  const pathname = usePathname();
 
   const { data, isPending, isError } = useGetMe();
 
   const user = data?.data;
-
   const isAuthorized = !!user && roles.includes(user.role);
 
   useEffect(() => {
-    if (isPending) {
-      return;
-    }
+    if (isPending) return;
     if (isError || !user) {
-      router.replace("/login");
+      const target = pathname
+        ? `/login?redirect=${encodeURIComponent(pathname)}`
+        : "/login";
+      router.replace(target);
     }
-  }, [isPending, isError, user]);
+  }, [isPending, isError, user, pathname, router]);
 
   if (isPending) {
     return <AuthLoading />;
   }
 
   if (isError || !user) {
-    return <AuthLoading label="Redirecting..." />;
+    return <AuthLoading label="Redirecting to Sign In" />;
   }
 
   if (isAuthorized) {
