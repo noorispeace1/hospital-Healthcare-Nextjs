@@ -201,7 +201,7 @@ export default function DoctorSchedulesPage() {
   const isBusy = isCreating || isPublishing;
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -212,7 +212,7 @@ export default function DoctorSchedulesPage() {
             instantly as booking cards for patients.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link href="/slots" target="_blank">
             <Button
               variant="outline"
@@ -234,7 +234,7 @@ export default function DoctorSchedulesPage() {
       </div>
 
       {/* Doctor Slot & Patient Join Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
             <span>Total Schedules</span>
@@ -467,7 +467,7 @@ export default function DoctorSchedulesPage() {
               publish your first slot!
             </div>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-zinc-500 text-xs uppercase tracking-wider border-b border-zinc-200 dark:border-zinc-800">
                 <tr>
                   <th className="py-3 px-4">Date &amp; Start</th>

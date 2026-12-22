@@ -121,15 +121,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    overflow-x: hidden;
+  }
   body {
     background-color: #071a2b;
     color: var(--foreground);
-  }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-  html {
-    @apply font-sans;
+    overflow-x: hidden;
   }
 }
 
@@ -159,4 +158,158 @@
 
 .hospital-marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* Unified Deep Hospital Navy Dashboard Theme */
+.dashboard-theme {
+  --background: #071a2b;
+  --foreground: #f8fafc;
+  --card: #0d263e;
+  --card-foreground: #f8fafc;
+  --popover: #0d263e;
+  --popover-foreground: #f8fafc;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #091d31;
+  --secondary-foreground: #e2e8f0;
+  --muted: #091d31;
+  --muted-foreground: #94a3b8;
+  --accent: #0f2c48;
+  --accent-foreground: #f8fafc;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #14b8a6;
+  --sidebar: #091d31;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #0284c7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0d263e;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #14b8a6;
+  background-color: #071a2b;
+  color: #f8fafc;
+}
+
+.dashboard-theme .bg-white {
+  background-color: #0d263e !important;
+}
+
+.dashboard-theme .bg-zinc-50,
+.dashboard-theme .bg-slate-50,
+.dashboard-theme .bg-zinc-50\/50,
+.dashboard-theme .bg-slate-50\/70 {
+  background-color: #091d31 !important;
+}
+
+.dashboard-theme .hover\:bg-zinc-50\/50:hover,
+.dashboard-theme .hover\:bg-zinc-100:hover,
+.dashboard-theme .hover\:bg-slate-50:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dashboard-theme .bg-zinc-100,
+.dashboard-theme .bg-zinc-200 {
+  background-color: #13314d !important;
+}
+
+.dashboard-theme .text-zinc-900,
+.dashboard-theme .text-slate-900,
+.dashboard-theme .text-zinc-800,
+.dashboard-theme .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dashboard-theme .text-zinc-700,
+.dashboard-theme .text-slate-700,
+.dashboard-theme .text-zinc-600,
+.dashboard-theme .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-theme .text-zinc-500,
+.dashboard-theme .text-slate-500,
+.dashboard-theme .text-zinc-400,
+.dashboard-theme .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.dashboard-theme .border-zinc-100,
+.dashboard-theme .border-zinc-200,
+.dashboard-theme .border-zinc-300,
+.dashboard-theme .border-slate-200,
+.dashboard-theme .border-blue-200 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dashboard-theme .divide-zinc-200 > :not([hidden]) ~ :not([hidden]),
+.dashboard-theme .divide-zinc-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dashboard-theme input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-theme select,
+.dashboard-theme textarea {
+  background-color: #091d31 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dashboard-theme input::placeholder,
+.dashboard-theme textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dashboard-theme [data-slot="sidebar-inner"] {
+  background-color: #091d31 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dashboard-theme .bg-emerald-50 {
+  background-color: rgba(20, 184, 166, 0.15) !important;
+}
+.dashboard-theme .bg-blue-50 {
+  background-color: rgba(2, 132, 199, 0.18) !important;
+}
+.dashboard-theme .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+.dashboard-theme .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+}
+.dashboard-theme .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+.dashboard-theme .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+.dashboard-theme .bg-blue-100 {
+  background-color: rgba(2, 132, 199, 0.22) !important;
+}
+.dashboard-theme .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
+.dashboard-theme .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+}
+.dashboard-theme .text-emerald-700,
+.dashboard-theme .text-emerald-800 {
+  color: #5eead4 !important;
+}
+.dashboard-theme .text-blue-600,
+.dashboard-theme .text-blue-700,
+.dashboard-theme .text-blue-800 {
+  color: #38bdf8 !important;
+}
+.dashboard-theme .text-amber-700,
+.dashboard-theme .text-amber-800 {
+  color: #fcd34d !important;
+}
+.dashboard-theme .text-rose-600,
+.dashboard-theme .text-rose-800 {
+  color: #fda4af !important;
+}
+
+.dashboard-theme [data-slot="table-container"] {
+  overflow-x: auto;
 }

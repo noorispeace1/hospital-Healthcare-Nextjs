@@ -73,10 +73,10 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
 
   const roleBadgeColor =
     actualRole === "SUPER_ADMIN"
-      ? "bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300 border-purple-200 dark:border-purple-800"
+      ? "bg-purple-500/15 text-purple-300 border-purple-400/30"
       : actualRole === "ADMIN"
-        ? "bg-blue-100 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200 dark:border-blue-800"
-        : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
+        ? "bg-[#0284c7]/20 text-sky-300 border-[#0284c7]/35"
+        : "bg-[#14b8a6]/15 text-[#5eead4] border-[#14b8a6]/30";
 
   const handleLogout = () => {
     logout(undefined, {
@@ -101,35 +101,35 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
   };
 
   return (
-    <Sidebar className="border-r border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-      <SidebarHeader className="p-4 border-b border-zinc-100 dark:border-zinc-800/80">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="p-1.5 rounded-xl bg-gradient-to-br from-blue-600/10 to-cyan-500/10 border border-blue-500/20 group-hover:scale-105 transition-transform">
+    <Sidebar className="border-r border-white/10 bg-[#091d31] text-slate-100">
+      <SidebarHeader className="border-b border-white/10 bg-[#091d31] p-4">
+        <Link href="/" className="group flex items-center gap-2.5">
+          <div className="shrink-0 rounded-xl border border-[#14b8a6]/25 bg-[#0d263e] p-1.5 transition-transform group-hover:scale-105">
             <Logo />
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <div className="flex items-center gap-1 leading-none">
-              <span className="text-base font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-base font-extrabold text-[#14b8a6]">
                 Sync
               </span>
-              <span className="text-base font-bold text-zinc-900 dark:text-zinc-50">
+              <span className="truncate text-base font-bold text-white">
                 Healthcare
               </span>
             </div>
             <span
-              className={`mt-1.5 inline-flex items-center gap-1 w-fit px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${roleBadgeColor}`}
+              className={`mt-1.5 inline-flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${roleBadgeColor}`}
             >
-              <ShieldCheck className="w-3 h-3" />
+              <ShieldCheck className="h-3 w-3 shrink-0" />
               {roleBadgeLabel}
             </span>
           </div>
         </Link>
       </SidebarHeader>
 
-      <SidebarContent className="px-2 py-3 space-y-2">
+      <SidebarContent className="space-y-2 bg-[#091d31] px-2.5 py-4">
         {routes.map((group) => (
-          <SidebarGroup key={group.title} className="px-1">
-            <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 px-2.5 mb-1">
+          <SidebarGroup key={group.title} className="px-0.5">
+            <SidebarGroupLabel className="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
               {group.title}
             </SidebarGroupLabel>
             <SidebarGroupContent>
@@ -142,20 +142,18 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
                       <SidebarMenuButton
                         render={<Link href={item.url} />}
                         isActive={isActive}
-                        className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                        className={`flex w-full min-w-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                           isActive
-                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm shadow-blue-600/20 hover:from-blue-700 hover:to-indigo-700 hover:text-white"
-                            : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 hover:text-zinc-900 dark:hover:text-white"
+                            ? "bg-gradient-to-r from-[#0284c7] to-[#0d9488] text-white shadow-md shadow-[#0284c7]/25 hover:from-[#0369a1] hover:to-[#0f766e] hover:text-white"
+                            : "text-slate-300 hover:bg-[#0d263e] hover:text-white"
                         }`}
                       >
                         <Icon
-                          className={`w-4 h-4 shrink-0 ${
-                            isActive
-                              ? "text-white"
-                              : "text-zinc-400 dark:text-zinc-500"
+                          className={`h-4 w-4 shrink-0 ${
+                            isActive ? "text-white" : "text-slate-400"
                           }`}
                         />
-                        <span>{item.title}</span>
+                        <span className="truncate">{item.title}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   );
@@ -166,21 +164,21 @@ export function DashboardSidebar({ role }: { role: UserRole }) {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="p-3 border-t border-zinc-100 dark:border-zinc-800/80 space-y-1.5">
+      <SidebarFooter className="space-y-1.5 border-t border-white/10 bg-[#091d31] p-3">
         <Link
           href="/"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-[#0d263e] hover:text-white"
         >
-          <Home className="w-4 h-4 text-zinc-400" />
+          <Home className="h-4 w-4 shrink-0 text-[#14b8a6]" />
           <span>Back to Website</span>
         </Link>
         <button
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="h-4 w-4 shrink-0" />
           <span>{isLoggingOut ? "Logging out..." : "Sign Out"}</span>
         </button>
       </SidebarFooter>

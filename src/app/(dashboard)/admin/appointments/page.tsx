@@ -21,7 +21,7 @@ export default function AdminAppointmentsPage() {
   });
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Hospital Appointments
@@ -53,7 +53,7 @@ export default function AdminAppointmentsPage() {
           ) : filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-zinc-500">No appointments found.</div>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-zinc-500 text-xs uppercase tracking-wider border-b border-zinc-200 dark:border-zinc-800">
                 <tr>
                   <th className="py-3 px-4">Patient</th>

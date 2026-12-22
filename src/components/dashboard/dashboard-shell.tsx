@@ -42,51 +42,53 @@ export default function DashboardShell({
     .toUpperCase();
 
   return (
-    <SidebarProvider>
-      <DashboardSidebar role={role} />
-      <SidebarInset className="bg-slate-50/70 dark:bg-zinc-950 min-h-screen">
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <SidebarTrigger className="-ml-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg" />
-            <div className="h-5 w-px bg-zinc-200 dark:bg-zinc-800" />
-            <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-50 leading-tight">
-                {formatPageTitle(pathname)}
-              </h2>
-              <p className="text-[11px] text-zinc-500 hidden sm:block">
-                Sync Healthcare Management Console
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Site Home</span>
-            </Link>
-
-            <div className="flex items-center gap-2.5 pl-3 border-l border-zinc-200 dark:border-zinc-800">
-              <div className="text-right hidden md:block">
-                <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 leading-tight">
-                  {user?.name || "User"}
-                </div>
-                <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
-                  <Shield className="w-2.5 h-2.5" />
-                  <span>{displayRole}</span>
-                </div>
-              </div>
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
-                {initials}
+    <div className="dashboard-theme min-h-screen w-full overflow-x-hidden bg-[#071a2b] text-slate-100">
+      <SidebarProvider>
+        <DashboardSidebar role={role} />
+        <SidebarInset className="min-h-screen min-w-0 bg-[#071a2b] text-slate-100">
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#091d31]/95 px-3 backdrop-blur-md sm:gap-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <SidebarTrigger className="-ml-1 shrink-0 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white" />
+              <div className="h-5 w-px shrink-0 bg-white/10" />
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-bold leading-tight text-white">
+                  {formatPageTitle(pathname)}
+                </h2>
+                <p className="hidden truncate text-[11px] text-slate-400 sm:block">
+                  Sync Healthcare Management Console
+                </p>
               </div>
             </div>
-          </div>
-        </header>
 
-        <main className="flex-1">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0d263e] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#14b8a6]/50 hover:text-white sm:px-3"
+              >
+                <Home className="h-3.5 w-3.5 shrink-0 text-[#14b8a6]" />
+                <span className="hidden sm:inline">Site Home</span>
+              </Link>
+
+              <div className="flex items-center gap-2.5 border-l border-white/10 pl-2 sm:pl-3">
+                <div className="hidden text-right md:block">
+                  <div className="max-w-[160px] truncate text-xs font-bold leading-tight text-white">
+                    {user?.name || "User"}
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#14b8a6]">
+                    <Shield className="h-2.5 w-2.5" />
+                    <span>{displayRole}</span>
+                  </div>
+                </div>
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0284c7] to-[#0d9488] text-xs font-bold text-white shadow-md shadow-[#0284c7]/25">
+                  {initials}
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main className="min-w-0 flex-1 bg-[#071a2b]">{children}</main>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
   );
 }

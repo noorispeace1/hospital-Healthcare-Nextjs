@@ -1,25 +1,27 @@
 "use client";
 
 import {
+  ArrowRight,
+  Calendar,
+  CheckCircle,
+  Clock,
+  CreditCard,
+  PlusCircle,
+  Video,
+} from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
   useDoctorAnalytics,
   useDoctorAppointments,
   useMySchedules,
 } from "@/hooks";
-import {
-  Calendar,
-  Clock,
-  CreditCard,
-  CheckCircle,
-  Video,
-  PlusCircle,
-  ArrowRight,
-} from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 
 export default function DoctorDashboardPage() {
-  const { data: analyticsRes, isLoading: isAnalyticsLoading } = useDoctorAnalytics();
-  const { data: appointmentsRes, isLoading: isAppointmentsLoading } = useDoctorAppointments();
+  const { data: analyticsRes, isLoading: isAnalyticsLoading } =
+    useDoctorAnalytics();
+  const { data: appointmentsRes, isLoading: isAppointmentsLoading } =
+    useDoctorAppointments();
   const { data: schedulesRes } = useMySchedules();
 
   const stats = analyticsRes?.data;
@@ -34,163 +36,180 @@ export default function DoctorDashboardPage() {
     0,
   );
   const upcoming = appointments.filter(
-    (a) => a.status === "CONFIRMED" || a.status === "ONGOING"
+    (a) => a.status === "CONFIRMED" || a.status === "ONGOING",
   );
 
   return (
-    <div className="p-6 space-y-8 max-w-7xl mx-auto">
+    <div className="mx-auto max-w-7xl space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
             Doctor Portal
           </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-slate-300 sm:text-sm">
             Manage your consultation schedule, patients, and clinical earnings.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <Link href="/doctor/schedules">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2">
-              <PlusCircle className="w-4 h-4" />
-              <span>Create Schedule Slot</span>
-            </Button>
-          </Link>
-        </div>
+        <Link href="/doctor/schedules" className="w-full sm:w-auto">
+          <Button className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#14b8a6]/30 bg-gradient-to-r from-[#0284c7] to-[#0d9488] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#0284c7]/25 hover:from-[#0369a1] hover:to-[#0f766e] sm:w-auto">
+            <PlusCircle className="h-4 w-4 shrink-0" />
+            <span>Create Schedule Slot</span>
+          </Button>
+        </Link>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Earnings */}
-        <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Total Earnings
             </span>
-            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600">
-              <CreditCard className="w-5 h-5" />
+            <div className="rounded-xl bg-[#14b8a6]/15 p-2 text-[#14b8a6]">
+              <CreditCard className="h-5 w-5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <div className="text-2xl font-bold text-white">
             {isAnalyticsLoading
               ? "..."
               : `${(stats?.totalDoctorEarnings ?? 0).toLocaleString()} BDT`}
           </div>
-          <p className="text-xs text-zinc-500">
-            Net consultation payouts
-          </p>
+          <p className="text-xs text-slate-400">Net consultation payouts</p>
         </div>
 
-        {/* Total Appointments */}
-        <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Total Consultations
             </span>
-            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600">
-              <Calendar className="w-5 h-5" />
+            <div className="rounded-xl bg-[#0284c7]/20 p-2 text-sky-400">
+              <Calendar className="h-5 w-5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <div className="text-2xl font-bold text-white">
             {isAnalyticsLoading ? "..." : (stats?.totalAppointments ?? 0)}
           </div>
-          <div className="text-xs text-zinc-500 flex items-center justify-between">
-            <span>Completed: <strong>{stats?.completedAppointments ?? 0}</strong></span>
-            <span>Cancelled: <strong>{stats?.cancelledAppointments ?? 0}</strong></span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>
+              Completed:{" "}
+              <strong className="text-white">
+                {stats?.completedAppointments ?? 0}
+              </strong>
+            </span>
+            <span>
+              Cancelled:{" "}
+              <strong className="text-white">
+                {stats?.cancelledAppointments ?? 0}
+              </strong>
+            </span>
           </div>
         </div>
 
-        {/* Upcoming Appointments */}
-        <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Upcoming / Ongoing
             </span>
-            <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600">
-              <Clock className="w-5 h-5" />
+            <div className="rounded-xl bg-amber-500/15 p-2 text-amber-400">
+              <Clock className="h-5 w-5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <div className="text-2xl font-bold text-white">
             {isAnalyticsLoading
               ? "..."
-              : (stats?.upcomingAppointments ?? 0) + (stats?.ongoingAppointments ?? 0)}
+              : (stats?.upcomingAppointments ?? 0) +
+                (stats?.ongoingAppointments ?? 0)}
           </div>
-          <p className="text-xs text-zinc-500">Awaiting consultation today</p>
+          <p className="text-xs text-slate-400">Awaiting consultation today</p>
         </div>
 
-        {/* Schedules */}
-        <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Active Schedules
             </span>
-            <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600">
-              <CheckCircle className="w-5 h-5" />
+            <div className="rounded-xl bg-indigo-500/20 p-2 text-indigo-300">
+              <CheckCircle className="h-5 w-5" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <div className="text-2xl font-bold text-white">
             {isAnalyticsLoading ? "..." : (stats?.publishedSchedules ?? 0)}
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-slate-400">
             Patients Joined:{" "}
-            <strong className="text-[#E2136E]">{totalPatientsJoined}</strong> /{" "}
-            <strong>{totalSlotCapacity}</strong> slots
+            <strong className="text-[#14b8a6]">{totalPatientsJoined}</strong> /{" "}
+            <strong className="text-white">{totalSlotCapacity}</strong> slots
           </p>
         </div>
       </div>
 
       {/* Upcoming Consultations Table */}
-      <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
-        <div className="p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d263e] shadow-lg shadow-black/20">
+        <div className="flex flex-col justify-between gap-3 border-b border-white/10 p-4 sm:flex-row sm:items-center sm:p-5">
           <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-blue-600" />
+            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+              <Calendar className="h-4 w-4 shrink-0 text-[#14b8a6]" />
               <span>Upcoming Patient Appointments</span>
             </h2>
-            <p className="text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-slate-400">
               Patients scheduled for virtual consultations.
             </p>
           </div>
           <Link
             href="/doctor/appointments"
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#14b8a6] transition-colors hover:text-[#5eead4]"
           >
             <span>View All Appointments</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         <div className="overflow-x-auto">
           {isAppointmentsLoading ? (
-            <div className="p-8 text-center text-sm text-zinc-500">Loading appointments...</div>
+            <div className="p-8 text-center text-sm text-slate-400">
+              Loading appointments...
+            </div>
           ) : upcoming.length === 0 ? (
-            <div className="p-8 text-center text-sm text-zinc-500">
-              No upcoming appointments. Create or publish schedules to allow patients to book slots.
+            <div className="p-8 text-center text-sm text-slate-400">
+              No upcoming appointments. Create or publish schedules to allow
+              patients to book slots.
             </div>
           ) : (
-            <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-zinc-500 text-xs uppercase tracking-wider border-b border-zinc-200 dark:border-zinc-800">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="border-b border-white/10 bg-[#091d31] text-xs uppercase tracking-wider text-slate-400">
                 <tr>
-                  <th className="py-3 px-4">Patient Name</th>
-                  <th className="py-3 px-4">Schedule Time</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Payment</th>
-                  <th className="py-3 px-4 text-right">Telehealth</th>
+                  <th className="px-4 py-3">Patient Name</th>
+                  <th className="px-4 py-3">Schedule Time</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Payment</th>
+                  <th className="px-4 py-3 text-right">Telehealth</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              <tbody className="divide-y divide-white/10">
                 {upcoming.slice(0, 5).map((app) => (
-                  <tr key={app.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40">
-                    <td className="py-3.5 px-4 font-medium text-zinc-900 dark:text-zinc-100">
+                  <tr
+                    key={app.id}
+                    className="transition-colors hover:bg-white/5"
+                  >
+                    <td className="px-4 py-3.5 font-medium text-white">
                       <div>{app.patient?.name || "Patient"}</div>
-                      <div className="text-xs text-zinc-400">{app.patient?.email}</div>
+                      <div className="text-xs text-slate-400">
+                        {app.patient?.email}
+                      </div>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-zinc-600 dark:text-zinc-400">
+                    <td className="px-4 py-3.5 text-xs text-slate-300">
                       {app.schedule?.startDateTime ? (
                         <>
-                          <div>{new Date(app.schedule.startDateTime).toLocaleDateString()}</div>
-                          <div className="text-[11px] text-zinc-400">
-                            {new Date(app.schedule.startDateTime).toLocaleTimeString([], {
+                          <div>
+                            {new Date(
+                              app.schedule.startDateTime,
+                            ).toLocaleDateString()}
+                          </div>
+                          <div className="text-[11px] text-slate-400">
+                            {new Date(
+                              app.schedule.startDateTime,
+                            ).toLocaleTimeString([], {
                               hour: "2-digit",
                               minute: "2-digit",
                             })}
@@ -200,29 +219,31 @@ export default function DoctorDashboardPage() {
                         "TBD"
                       )}
                     </td>
-                    <td className="py-3.5 px-4">
-                      <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                    <td className="px-4 py-3.5">
+                      <span className="rounded-full bg-[#0284c7]/20 px-2.5 py-0.5 text-xs font-bold text-sky-300">
                         {app.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4">
-                      <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    <td className="px-4 py-3.5">
+                      <span className="rounded-full bg-[#14b8a6]/15 px-2.5 py-0.5 text-xs font-semibold text-[#5eead4]">
                         {app.paymentStatus}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       {app.schedule?.meetingLink ? (
                         <a
                           href={app.schedule.meetingLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284c7] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0369a1]"
                         >
-                          <Video className="w-3.5 h-3.5" />
+                          <Video className="h-3.5 w-3.5" />
                           <span>Join Call</span>
                         </a>
                       ) : (
-                        <span className="text-xs text-zinc-400">No meeting link</span>
+                        <span className="text-xs text-slate-400">
+                          No meeting link
+                        </span>
                       )}
                     </td>
                   </tr>
@@ -234,49 +255,52 @@ export default function DoctorDashboardPage() {
       </div>
 
       {/* Quick Navigation Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Link
           href="/doctor/schedules"
-          className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 transition-all group"
+          className="group rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20 transition-all hover:border-[#14b8a6]/60"
         >
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 transition-colors">
+          <div className="mb-2 flex items-center justify-between">
+            <h3 className="font-semibold text-white transition-colors group-hover:text-[#14b8a6]">
               Manage Schedules
             </h3>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#14b8a6]" />
           </div>
-          <p className="text-xs text-zinc-500">
-            Define daily consultation hours, slot capacities, and publish availability.
+          <p className="text-xs text-slate-400">
+            Define daily consultation hours, slot capacities, and publish
+            availability.
           </p>
         </Link>
 
         <Link
           href="/doctor/appointments"
-          className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 transition-all group"
+          className="group rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20 transition-all hover:border-[#14b8a6]/60"
         >
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 transition-colors">
+          <div className="mb-2 flex items-center justify-between">
+            <h3 className="font-semibold text-white transition-colors group-hover:text-[#14b8a6]">
               Consultation List
             </h3>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#14b8a6]" />
           </div>
-          <p className="text-xs text-zinc-500">
-            Update appointment fulfillment, mark completed, and connect to video rooms.
+          <p className="text-xs text-slate-400">
+            Update appointment fulfillment, mark completed, and connect to video
+            rooms.
           </p>
         </Link>
 
         <Link
           href="/doctor/profile"
-          className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 transition-all group"
+          className="group rounded-2xl border border-white/10 bg-[#0d263e] p-5 shadow-lg shadow-black/20 transition-all hover:border-[#14b8a6]/60"
         >
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 transition-colors">
+          <div className="mb-2 flex items-center justify-between">
+            <h3 className="font-semibold text-white transition-colors group-hover:text-[#14b8a6]">
               Clinical Profile
             </h3>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#14b8a6]" />
           </div>
-          <p className="text-xs text-zinc-500">
-            Update consultation fee, bio, contact number, and professional credentials.
+          <p className="text-xs text-slate-400">
+            Update consultation fee, bio, contact number, and professional
+            credentials.
           </p>
         </Link>
       </div>
