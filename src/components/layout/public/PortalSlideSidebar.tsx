@@ -83,7 +83,13 @@ export default function PortalSlideSidebar() {
     setDragOffset(null);
   }, [pathname]);
 
-  // Close on Escape key
+  // Close on Escape key & allow external header button to open the same single sidebar
+  useEffect(() => {
+    const onOpenEvent = () => setIsOpen(true);
+    window.addEventListener("open-portal-sidebar", onOpenEvent);
+    return () => window.removeEventListener("open-portal-sidebar", onOpenEvent);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
