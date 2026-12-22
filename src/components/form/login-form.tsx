@@ -37,19 +37,10 @@ export default function LoginForm() {
 
   useEffect(() => {
     if (meData?.data) {
-      const role = meData.data.role;
       const next = getSafeRedirect();
-      if (next) {
-        window.location.href = next;
-      } else if (role === "SUPER_ADMIN" || role === "ADMIN") {
-        router.replace("/admin");
-      } else if (role === "DOCTOR") {
-        router.replace("/doctor");
-      } else {
-        router.replace("/");
-      }
+      window.location.href = next || "/";
     }
-  }, [meData, router]);
+  }, [meData]);
 
   const { mutate: login, isPending: loginPending } = useLogin();
 
@@ -74,17 +65,8 @@ export default function LoginForm() {
             description: "Welcome back",
             type: "success",
           });
-          const role = res?.data?.user?.role;
           const next = getSafeRedirect();
-          if (next) {
-            window.location.href = next;
-          } else if (role === "SUPER_ADMIN" || role === "ADMIN") {
-            window.location.href = "/admin";
-          } else if (role === "DOCTOR") {
-            window.location.href = "/doctor";
-          } else {
-            window.location.href = "/";
-          }
+          window.location.href = next || "/";
         },
         onError: (err) => {
           toast.add({

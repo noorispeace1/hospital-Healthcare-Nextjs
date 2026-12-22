@@ -17,21 +17,21 @@ const departments: DepartmentCard[] = [
     name: "SURGERY",
     leadDoctor: "Dr. Avis Stankovic",
     image: "/images/departments/surgery.jpg",
-    link: "/register",
+    link: "/doctors?q=Surgery",
   },
   {
     id: "microbiology",
     name: "MICROBIOLOGY",
     leadDoctor: "Dr. John Marios",
     image: "/images/departments/microbiology.jpg",
-    link: "/register",
+    link: "/doctors?q=Microbiology",
   },
   {
     id: "pathology",
     name: "PATHOLOGY",
     leadDoctor: "Dr. Marie Curie",
     image: "/images/departments/pathology.jpg",
-    link: "/register",
+    link: "/doctors?q=Pathology",
   },
 ];
 

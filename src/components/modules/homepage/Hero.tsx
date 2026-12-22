@@ -52,7 +52,7 @@ const slides: SlideData[] = [
     description:
       "Our rapid response trauma center, certified acute emergency physicians, and fully equipped resuscitation suites stand ready round-the-clock for critical healthcare needs.",
     buttonText: "EMERGENCY SERVICES",
-    buttonLink: "/register",
+    buttonLink: "/doctors",
     image: "/images/hero/slide-emergency.jpg",
     video: "/videos/hospital-emergency.mp4",
     accentColor: "#0284c7",
@@ -105,7 +105,7 @@ const ribbonCards = [
     id: "appointment",
     title: "REQUEST AN APPOINTMENT",
     subtitle: "Call us or fill in a form",
-    link: "/register",
+    link: "/appointments",
     bgColor: "bg-[#0d9488] hover:bg-[#0f766e]",
     icon: CalendarCheck,
   },

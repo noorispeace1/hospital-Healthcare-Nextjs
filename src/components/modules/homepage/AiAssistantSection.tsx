@@ -150,7 +150,7 @@ export default function AiAssistantSection() {
 
             <div className="pt-2">
               <Link
-                href="/register"
+                href="/ai-assistant"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-600/20 transition-all hover:scale-105 active:scale-95"
               >
                 <Bot className="w-4 h-4" />
@@ -268,7 +268,7 @@ export default function AiAssistantSection() {
                           </div>
 
                           <Link
-                            href="/register"
+                            href="/doctors"
                             className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap shadow-xs transition-all"
                           >
                             Book Slot
