@@ -279,18 +279,18 @@ function DoctorsConsultationContent() {
   );
 
   return (
-    <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 pb-20">
+    <div className="w-full min-h-screen bg-[#071a2b] text-white pb-20">
       {/* 1. Compact Doctor Search & Filter Box (Underline search + boxed department filter) */}
-      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs">
+      <section className="bg-[#071a2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="rounded-2xl border border-slate-200 dark:border-zinc-700 bg-slate-50/60 dark:bg-zinc-950/60 px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center gap-4">
+          <div className="rounded-2xl border border-white/15 bg-[#0d263e] px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center gap-4 shadow-lg">
             {/* Underline-only Search Input with Logo/Icon & Live Search Dropdown */}
             <div ref={searchBoxRef} className="relative w-full md:flex-1">
               <label htmlFor={searchInputId} className="sr-only">
                 Search doctor by name, specialty, code, or department
               </label>
-              <div className="flex items-center gap-2.5 border-b-2 border-slate-300 dark:border-zinc-600 focus-within:border-[#0284c7] transition-colors pb-1.5">
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#0284c7]/10 text-[#0284c7] shrink-0">
+              <div className="flex items-center gap-2.5 border-b-2 border-white/25 focus-within:border-[#14b8a6] transition-colors pb-1.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#14b8a6]/15 text-[#14b8a6] shrink-0">
                   <Search className="w-4 h-4" />
                 </span>
                 <input
@@ -303,7 +303,7 @@ function DoctorsConsultationContent() {
                     setSearchDropdownOpen(true);
                   }}
                   placeholder="Search by doctor name, specialty, code or department..."
-                  className="w-full bg-transparent border-0 outline-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="w-full bg-transparent border-0 outline-none focus:ring-0 text-sm text-white placeholder:text-white/50"
                 />
                 {searchQuery && (
                   <button
@@ -313,7 +313,7 @@ function DoctorsConsultationContent() {
                       setSearchDropdownOpen(false);
                     }}
                     aria-label="Clear search"
-                    className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
+                    className="p-1 text-white/60 hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -322,33 +322,33 @@ function DoctorsConsultationContent() {
 
               {/* Instant Live Search Results Preview */}
               {searchDropdownOpen && searchQuery.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 shadow-xl overflow-hidden max-h-72 overflow-y-auto">
+                <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-xl bg-[#0d263e] border border-[#14b8a6]/35 shadow-2xl overflow-hidden max-h-72 overflow-y-auto">
                   {filteredDoctors.length > 0 ||
                   filteredLiveDoctors.length > 0 ? (
-                    <div className="divide-y divide-slate-100 dark:divide-zinc-800">
+                    <div className="divide-y divide-white/10">
                       {filteredDoctors.slice(0, 6).map((doc) => (
                         <Link
                           key={doc.id}
                           href={`/doctors/${doc.id}`}
                           onClick={() => setSearchDropdownOpen(false)}
-                          className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors"
+                          className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-white/10 transition-colors"
                         >
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            <p className="text-xs font-bold text-white truncate">
                               {doc.name}
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                            <p className="text-[11px] text-white/65 truncate">
                               {doc.specialty} • {doc.degrees}
                             </p>
                           </div>
-                          <span className="shrink-0 text-[10px] font-bold text-[#0284c7] bg-[#0284c7]/10 px-2 py-0.5 rounded-full">
+                          <span className="shrink-0 text-[10px] font-bold text-[#14b8a6] bg-[#14b8a6]/15 px-2 py-0.5 rounded-full">
                             ৳{doc.fee}
                           </span>
                         </Link>
                       ))}
                     </div>
                   ) : (
-                    <p className="px-4 py-3 text-xs text-slate-500 text-center">
+                    <p className="px-4 py-3 text-xs text-white/60 text-center">
                       No doctors found for &ldquo;{searchQuery}&rdquo;
                     </p>
                   )}
@@ -363,15 +363,19 @@ function DoctorsConsultationContent() {
                   aria-label="Filter by department"
                   value={selectedDept}
                   onChange={(e) => setSelectedDept(e.target.value)}
-                  className="appearance-none w-full h-10 pl-3.5 pr-9 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs font-semibold text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-[#0284c7]/20 cursor-pointer transition-all"
+                  className="appearance-none w-full h-10 pl-3.5 pr-9 rounded-xl bg-[#091d31] border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#14b8a6] focus:ring-2 focus:ring-[#14b8a6]/25 cursor-pointer transition-all"
                 >
                   {departments.map((dept) => (
-                    <option key={dept} value={dept}>
+                    <option
+                      key={dept}
+                      value={dept}
+                      className="bg-[#071a2b] text-white"
+                    >
                       {dept === "All" ? "All Departments" : dept}
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-4 h-4 text-[#14b8a6] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
 
               {(searchQuery || selectedDept !== "All") && (
@@ -381,7 +385,7 @@ function DoctorsConsultationContent() {
                     setSearchQuery("");
                     setSelectedDept("All");
                   }}
-                  className="h-10 px-3 rounded-xl border border-slate-300 dark:border-zinc-700 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:border-[#0284c7] hover:text-[#0284c7] whitespace-nowrap cursor-pointer"
+                  className="h-10 px-3 rounded-xl border border-white/20 bg-white/5 text-xs font-semibold text-white/85 hover:border-[#14b8a6] hover:text-[#14b8a6] whitespace-nowrap cursor-pointer"
                 >
                   Reset
                 </button>
@@ -391,10 +395,10 @@ function DoctorsConsultationContent() {
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-8">
-        {/* 2. Top Promotional Ad Banner Carousel (DocTime DANO / Diagnostic Banner) */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+        {/* 2. Top Promotional Ad Banner Carousel */}
         <section aria-label="Featured Health Campaigns">
-          <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
+          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0d263e] shadow-xl">
             {/* Slide Items */}
             <div className="relative h-44 sm:h-52 md:h-60 w-full overflow-hidden">
               {promoBanners.map((banner, index) => {
@@ -408,30 +412,28 @@ function DoctorsConsultationContent() {
                         : "opacity-0 z-0 pointer-events-none"
                     }`}
                   >
-                    <div
-                      className={`w-full h-full bg-gradient-to-r ${banner.bgGradient} dark:from-zinc-900 dark:via-zinc-850 dark:to-zinc-900 flex items-center justify-between p-4 sm:p-8 relative`}
-                    >
+                    <div className="w-full h-full bg-gradient-to-r from-[#0d263e] via-[#103252] to-[#0a3c4a] flex items-center justify-between p-4 sm:p-8 relative">
                       {/* Left: Bengali Headline & Copy */}
                       <div className="max-w-xl z-10 space-y-2 sm:space-y-3">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#14b8a6] bg-[#14b8a6]/15 border border-[#14b8a6]/30 px-2.5 py-0.5 rounded-full">
                           <Sparkles className="w-3 h-3" />
                           {banner.tag}
                         </span>
                         <div className="space-y-0.5">
-                          <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                          <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
                             {banner.titleBengali}
                           </h2>
-                          <p className="text-lg sm:text-2xl md:text-3xl font-extrabold text-blue-600 dark:text-blue-400 leading-tight">
+                          <p className="text-lg sm:text-2xl md:text-3xl font-extrabold text-[#14b8a6] leading-tight">
                             {banner.highlightBengali}
                           </p>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 max-w-md hidden sm:block">
+                        <p className="text-xs sm:text-sm text-white/75 line-clamp-2 max-w-md hidden sm:block">
                           {banner.subtext}
                         </p>
                         <div className="pt-1">
                           <Link
                             href={banner.ctaLink}
-                            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs transition-colors"
+                            className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-[#0d9488] text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-md transition-colors"
                           >
                             <span>{banner.ctaText}</span>
                             <ArrowRight className="w-4 h-4" />
@@ -441,7 +443,7 @@ function DoctorsConsultationContent() {
 
                       {/* Right: Graphic / Product Mockup */}
                       <div className="hidden md:flex items-center justify-center relative w-72 h-48 flex-shrink-0">
-                        <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/60 dark:border-zinc-700 shadow-sm">
+                        <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/15 shadow-lg">
                           <Image
                             src={banner.image}
                             alt={banner.highlightBengali}
@@ -466,7 +468,7 @@ function DoctorsConsultationContent() {
                   prev === 0 ? promoBanners.length - 1 : prev - 1,
                 )
               }
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/80 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-800 shadow-xs flex items-center justify-center text-slate-700 dark:text-zinc-200 transition-transform active:scale-95"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#071a2b]/80 hover:bg-[#0284c7] border border-white/15 shadow-xs flex items-center justify-center text-white transition-all active:scale-95 cursor-pointer"
               aria-label="Previous Slide"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -476,7 +478,7 @@ function DoctorsConsultationContent() {
               onClick={() =>
                 setCurrentSlide((prev) => (prev + 1) % promoBanners.length)
               }
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/80 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-800 shadow-xs flex items-center justify-center text-slate-700 dark:text-zinc-200 transition-transform active:scale-95"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#071a2b]/80 hover:bg-[#0284c7] border border-white/15 shadow-xs flex items-center justify-center text-white transition-all active:scale-95 cursor-pointer"
               aria-label="Next Slide"
             >
               <ChevronRight className="w-4 h-4" />
@@ -489,10 +491,10 @@ function DoctorsConsultationContent() {
                   key={banner.id}
                   type="button"
                   onClick={() => setCurrentSlide(index)}
-                  className={`h-2 rounded-full transition-all ${
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
                     index === currentSlide
-                      ? "w-6 bg-blue-600"
-                      : "w-2 bg-slate-300 dark:bg-zinc-600 hover:bg-slate-400"
+                      ? "w-6 bg-[#14b8a6]"
+                      : "w-2 bg-white/30 hover:bg-white/60"
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -501,7 +503,7 @@ function DoctorsConsultationContent() {
           </div>
         </section>
 
-        {/* 3. "Popular Specialists" Section (DocTime Horizontal Carousel Layout) */}
+        {/* 3. "Popular Specialists" Section */}
         <section
           aria-labelledby="popular-specialists-heading"
           className="space-y-3.5"
@@ -511,18 +513,18 @@ function DoctorsConsultationContent() {
             <div>
               <h2
                 id="popular-specialists-heading"
-                className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
+                className="text-lg sm:text-xl font-bold text-white"
               >
                 Popular Specialists
               </h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-white/65">
                 Top rated BMDC certified medical consultants available right now
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Link
                 href="/specialties"
-                className="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 inline-flex items-center gap-1 group mr-2"
+                className="text-xs sm:text-sm font-semibold text-[#14b8a6] hover:text-white inline-flex items-center gap-1 group mr-2 transition-colors"
               >
                 <span>View All</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -530,7 +532,7 @@ function DoctorsConsultationContent() {
               <button
                 type="button"
                 onClick={() => scrollSpecialists("left")}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 flex items-center justify-center text-slate-600 dark:text-zinc-300 shadow-xs"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 bg-[#0d263e] hover:bg-[#0284c7] flex items-center justify-center text-white shadow-xs transition-colors cursor-pointer"
                 aria-label="Scroll left specialists"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -538,7 +540,7 @@ function DoctorsConsultationContent() {
               <button
                 type="button"
                 onClick={() => scrollSpecialists("right")}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 flex items-center justify-center text-slate-600 dark:text-zinc-300 shadow-xs"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 bg-[#0d263e] hover:bg-[#0284c7] flex items-center justify-center text-white shadow-xs transition-colors cursor-pointer"
                 aria-label="Scroll right specialists"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -555,13 +557,13 @@ function DoctorsConsultationContent() {
               return (
                 <div
                   key={doc.id}
-                  className="flex-none w-[270px] sm:w-[290px] bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl p-3.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="flex-none w-[270px] sm:w-[290px] bg-[#0d263e] hover:bg-[#11314f] border border-white/10 hover:border-[#14b8a6]/50 rounded-xl p-3.5 shadow-lg transition-all flex flex-col justify-between group"
                 >
                   {/* Top Part: Image + Info */}
                   <div>
                     <div className="flex items-start gap-3">
                       {/* Avatar with Online Status */}
-                      <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-lg overflow-hidden bg-slate-100 dark:bg-zinc-800 border border-slate-100 dark:border-zinc-700 flex-shrink-0">
+                      <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-lg overflow-hidden bg-[#091d31] border border-white/10 flex-shrink-0">
                         <Image
                           src={doc.image}
                           alt={doc.name}
@@ -569,33 +571,32 @@ function DoctorsConsultationContent() {
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                           sizes="80px"
                         />
-                        {/* Green Pulse Online Dot */}
                         <span
-                          className="absolute top-1 right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white dark:ring-zinc-900"
+                          className="absolute top-1 right-1 w-2.5 h-2.5 bg-[#14b8a6] rounded-full ring-2 ring-[#0d263e]"
                           title="Online & Ready for consultation"
                         />
                       </div>
 
                       {/* Doctor Name, Rating, Badge */}
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate group-hover:text-blue-600 transition-colors">
+                        <h3 className="font-bold text-xs sm:text-sm text-white truncate group-hover:text-[#14b8a6] transition-colors">
                           {doc.name}
                         </h3>
 
                         {/* Rating */}
-                        <div className="flex items-center gap-1 mt-0.5 text-xs text-slate-600 dark:text-zinc-300">
+                        <div className="flex items-center gap-1 mt-0.5 text-xs text-white/75">
                           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 flex-shrink-0" />
-                          <span className="font-semibold text-slate-800 dark:text-zinc-100">
+                          <span className="font-semibold text-white">
                             {doc.rating}
                           </span>
-                          <span className="text-slate-400 text-[11px]">
+                          <span className="text-white/50 text-[11px]">
                             ({doc.reviewCount})
                           </span>
                         </div>
 
-                        {/* Specialty Badge (DocTime Blue Ribbon Pill) */}
+                        {/* Specialty Badge */}
                         <div className="mt-1.5">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-blue-600 text-white font-medium text-[10px] tracking-wide shadow-xs">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#0284c7] text-white font-medium text-[10px] tracking-wide">
                             {doc.specialty}
                           </span>
                         </div>
@@ -603,28 +604,28 @@ function DoctorsConsultationContent() {
                     </div>
 
                     {/* Workplace / BMDC Number snippet */}
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-zinc-800/80 text-[11px] text-slate-500 dark:text-zinc-400 flex items-center justify-between">
+                    <div className="mt-2.5 pt-2 border-t border-white/10 text-[11px] text-white/65 flex items-center justify-between">
                       <span className="truncate">{doc.workplace}</span>
-                      <span className="font-mono text-[10px] text-slate-400">
+                      <span className="font-mono text-[10px] text-white/50">
                         {doc.bmdcNumber}
                       </span>
                     </div>
                   </div>
 
                   {/* Bottom Row: Experience, Fee & "See Doctor >" Action */}
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between">
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300">
+                      <div className="text-[11px] font-semibold text-white/70">
                         {doc.totalExperience}
                       </div>
-                      <div className="text-xs font-bold text-slate-900 dark:text-white">
+                      <div className="text-xs font-bold text-white">
                         ৳ {doc.fee}
                       </div>
                     </div>
 
                     <Link
                       href={`/doctors/${doc.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 group-hover:translate-x-0.5 transition-all"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#14b8a6] hover:text-white group-hover:translate-x-0.5 transition-all"
                     >
                       <span>See Doctor</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -636,7 +637,7 @@ function DoctorsConsultationContent() {
           </div>
         </section>
 
-        {/* 4. "Your Offers - Instant Consultation (24/7)" Section (DocTime Pastel Cards) */}
+        {/* 4. "Your Offers - Instant Consultation (24/7)" Section */}
         <section
           aria-labelledby="instant-offers-heading"
           className="space-y-3.5"
@@ -647,16 +648,16 @@ function DoctorsConsultationContent() {
               <div className="flex items-center gap-2">
                 <h2
                   id="instant-offers-heading"
-                  className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
+                  className="text-lg sm:text-xl font-bold text-white"
                 >
                   Your Offers – Instant Consultation (24/7)
                 </h2>
-                <span className="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold px-2 py-0.5 rounded-full">
-                  <Zap className="w-3 h-3 fill-emerald-500" />
+                <span className="inline-flex items-center gap-1 bg-[#14b8a6]/15 border border-[#14b8a6]/30 text-[#14b8a6] text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                  <Zap className="w-3 h-3 fill-[#14b8a6]" />
                   Live 24/7
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-white/65">
                 Quality care one tap away with special subsidized consultation
                 fees
               </p>
@@ -665,7 +666,7 @@ function DoctorsConsultationContent() {
               <button
                 type="button"
                 onClick={() => scrollOffers("left")}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 flex items-center justify-center text-slate-600 dark:text-zinc-300 shadow-xs"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 bg-[#0d263e] hover:bg-[#0284c7] flex items-center justify-center text-white shadow-xs transition-colors cursor-pointer"
                 aria-label="Scroll left offers"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -673,7 +674,7 @@ function DoctorsConsultationContent() {
               <button
                 type="button"
                 onClick={() => scrollOffers("right")}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 flex items-center justify-center text-slate-600 dark:text-zinc-300 shadow-xs"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 bg-[#0d263e] hover:bg-[#0284c7] flex items-center justify-center text-white shadow-xs transition-colors cursor-pointer"
                 aria-label="Scroll right offers"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -681,139 +682,72 @@ function DoctorsConsultationContent() {
             </div>
           </div>
 
-          {/* Pastel Offers Row */}
+          {/* Cohesive Navy/Teal Offer Cards Row */}
           <div
             ref={offersScrollRef}
             className="flex items-stretch gap-3.5 overflow-x-auto pb-3 pt-1 scrollbar-none scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
           >
-            {instantOffers.map((offer) => {
-              if (offer.isDark) {
-                // Dark slate night clinic card (as seen in screenshot 5)
-                return (
-                  <div
-                    key={offer.id}
-                    className="flex-none w-[240px] sm:w-[260px] rounded-xl p-4 bg-slate-900 dark:bg-zinc-900 border border-slate-800 text-white shadow-xs flex flex-col justify-between relative overflow-hidden"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                        <span className="font-medium text-slate-300">
-                          {offer.badge}
-                        </span>
-                        <span className="bg-slate-800 px-2 py-0.5 rounded text-[10px] text-emerald-400 font-semibold">
-                          {offer.availability}
-                        </span>
-                      </div>
-
-                      <h3 className="font-bold text-sm text-white line-clamp-1">
-                        {offer.title}
-                      </h3>
-
-                      {offer.timing && (
-                        <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-slate-400" />
-                          <span>{offer.timing}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-slate-800 flex items-end justify-between">
-                      <div>
-                        <div className="text-xl font-extrabold text-white">
-                          ৳{offer.price}
-                        </div>
-                      </div>
-
-                      <Link
-                        href={`/doctors/${offer.doctorId}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors"
-                      >
-                        <span>See Doctor</span>
-                        <ChevronRight className="w-3 h-3" />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              }
-
-              // Pastel colored light card (Blue, Sky, Cyan, Rose)
-              const cardBg =
-                offer.colorScheme === "blue"
-                  ? "bg-blue-50/90 border-blue-200/80"
-                  : offer.colorScheme === "sky"
-                    ? "bg-sky-50/90 border-sky-200/80"
-                    : offer.colorScheme === "cyan"
-                      ? "bg-cyan-50/90 border-cyan-200/80"
-                      : "bg-rose-50/90 border-rose-200/80";
-
-              const priceColor =
-                offer.colorScheme === "blue"
-                  ? "text-blue-600"
-                  : offer.colorScheme === "sky"
-                    ? "text-sky-600"
-                    : offer.colorScheme === "cyan"
-                      ? "text-cyan-700"
-                      : "text-rose-600";
-
-              return (
-                <div
-                  key={offer.id}
-                  className={`flex-none w-[240px] sm:w-[260px] rounded-xl p-4 border ${cardBg} shadow-xs flex flex-col justify-between relative overflow-hidden`}
-                >
-                  {/* Content */}
-                  <div>
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            {instantOffers.map((offer) => (
+              <div
+                key={offer.id}
+                className="flex-none w-[240px] sm:w-[260px] rounded-xl p-4 bg-[#0d263e] hover:bg-[#11314f] border border-white/10 hover:border-[#14b8a6]/50 text-white shadow-lg flex flex-col justify-between relative overflow-hidden transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-[11px] mb-1">
+                    <span className="font-semibold text-[#14b8a6] uppercase tracking-wider text-[10px]">
                       {offer.badge}
                     </span>
-                    <h3 className="font-bold text-sm text-slate-900 mt-0.5 line-clamp-1">
-                      {offer.title}
-                    </h3>
-
-                    {/* Price */}
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className={`text-2xl font-black ${priceColor}`}>
-                        ৳{offer.price}
-                      </span>
-                      {offer.originalPrice && (
-                        <span className="text-xs text-slate-400 line-through">
-                          ৳{offer.originalPrice}
-                        </span>
-                      )}
-                    </div>
+                    <span className="bg-[#091d31] border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/80 font-semibold">
+                      {offer.availability}
+                    </span>
                   </div>
 
-                  {/* Doctor Thumbnail & CTA */}
-                  <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between">
-                    <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-xs">
-                      <Image
-                        src={offer.image}
-                        alt={offer.title}
-                        fill
-                        className="object-cover"
-                        sizes="40px"
-                      />
-                    </div>
+                  <h3 className="font-bold text-sm text-white mt-0.5 line-clamp-1">
+                    {offer.title}
+                  </h3>
 
-                    {offer.colorScheme === "blue" ? (
-                      <Link
-                        href={`/doctors/${offer.doctorId}`}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1"
-                      >
-                        <span>See Doctor</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    ) : (
-                      <Link
-                        href={`/doctors/${offer.doctorId}`}
-                        className={`text-xs font-bold ${priceColor} hover:underline inline-flex items-center gap-0.5`}
-                      >
-                        <span>See Doctor</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
+                  {offer.timing && (
+                    <p className="text-[11px] text-white/60 mt-1 flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[#14b8a6]" />
+                      <span>{offer.timing}</span>
+                    </p>
+                  )}
+
+                  {/* Price */}
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="text-2xl font-black text-white">
+                      ৳{offer.price}
+                    </span>
+                    {offer.originalPrice && (
+                      <span className="text-xs text-white/45 line-through">
+                        ৳{offer.originalPrice}
+                      </span>
                     )}
                   </div>
                 </div>
-              );
-            })}
+
+                {/* Doctor Thumbnail & CTA */}
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#14b8a6]/50 shadow-xs">
+                    <Image
+                      src={offer.image}
+                      alt={offer.title}
+                      fill
+                      className="object-cover"
+                      sizes="40px"
+                    />
+                  </div>
+
+                  <Link
+                    href={`/doctors/${offer.doctorId}`}
+                    className="bg-[#0284c7] hover:bg-[#0d9488] text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>See Doctor</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -872,29 +806,29 @@ function DoctorsConsultationContent() {
           aria-labelledby="all-doctors-heading"
           className="space-y-4 pt-4"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-zinc-800 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
             <div>
               <h2
                 id="all-doctors-heading"
-                className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
+                className="text-lg sm:text-xl font-bold text-white"
               >
                 All Available Doctors (
                 {filteredLiveDoctors.length + filteredDoctors.length})
               </h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-white/65">
                 Book immediate video appointments or schedule physical hospital
                 visits
               </p>
             </div>
             <div className="flex items-center gap-3">
               {searchQuery && (
-                <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                <span className="text-xs text-[#14b8a6] font-medium">
                   Filtering by: &ldquo;{searchQuery}&rdquo;
                 </span>
               )}
               <Link
                 href="/slots"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#14b8a6]/15 hover:bg-[#14b8a6]/25 text-[#14b8a6] text-xs font-bold border border-[#14b8a6]/35 transition-colors"
               >
                 <span>Today&apos;s Live Slots</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -905,8 +839,8 @@ function DoctorsConsultationContent() {
           {/* Live Published Doctor Schedule Cards (Direct bKash Checkout) */}
           {filteredLiveDoctors.length > 0 && (
             <div className="space-y-3 pb-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#14b8a6]">
+                <span className="w-2 h-2 rounded-full bg-[#14b8a6] animate-pulse" />
                 <span>
                   Live Published Schedules Today ({filteredLiveDoctors.length})
                   — Instant bKash Checkout
@@ -918,19 +852,19 @@ function DoctorsConsultationContent() {
                 totalItems={filteredLiveDoctors.length}
                 itemsPerPage={ITEMS_PER_PAGE}
                 onPageChange={setLivePage}
-                variant="light"
+                variant="dark"
                 label="live doctors"
               />
             </div>
           )}
 
           {filteredDoctors.length === 0 && filteredLiveDoctors.length === 0 ? (
-            <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-8 text-center space-y-3">
-              <Stethoscope className="w-10 h-10 text-slate-400 mx-auto" />
-              <h3 className="font-bold text-slate-800 dark:text-zinc-200">
+            <div className="bg-[#0d263e] rounded-2xl border border-white/10 p-8 text-center space-y-3">
+              <Stethoscope className="w-10 h-10 text-[#14b8a6] mx-auto" />
+              <h3 className="font-bold text-white">
                 No doctors found matching your query
               </h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <p className="text-xs text-white/65 max-w-sm mx-auto">
                 Try searching with doctor name, specialty, or clear active
                 filters.
               </p>
@@ -940,7 +874,7 @@ function DoctorsConsultationContent() {
                   setSearchQuery("");
                   setSelectedDept("All");
                 }}
-                className="text-xs font-semibold text-blue-600 hover:underline"
+                className="text-xs font-semibold text-[#14b8a6] hover:underline cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -951,11 +885,11 @@ function DoctorsConsultationContent() {
                 {paginatedDoctors.map((doc) => (
                 <div
                   key={doc.id}
-                  className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-2xl p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="bg-[#0d263e] hover:bg-[#11314f] border border-white/10 hover:border-[#14b8a6]/50 rounded-2xl p-4 shadow-lg transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-start gap-3.5">
-                      <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-zinc-800 border border-slate-100 dark:border-zinc-700 flex-shrink-0">
+                      <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#091d31] border border-white/10 flex-shrink-0">
                         <Image
                           src={doc.image}
                           alt={doc.name}
@@ -963,25 +897,25 @@ function DoctorsConsultationContent() {
                           className="object-cover group-hover:scale-105 transition-transform"
                           sizes="64px"
                         />
-                        <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white dark:ring-zinc-900" />
+                        <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-[#14b8a6] rounded-full ring-2 ring-[#0d263e]" />
                       </div>
 
                       <div className="flex-1 min-w-0">
                         <Link
                           href={`/doctors/${doc.id}`}
-                          className="font-bold text-sm text-slate-900 dark:text-white truncate block group-hover:text-blue-600 transition-colors"
+                          className="font-bold text-sm text-white truncate block group-hover:text-[#14b8a6] transition-colors"
                         >
                           {doc.name}
                         </Link>
-                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                        <p className="text-[11px] text-white/65 truncate">
                           {doc.degrees}
                         </p>
 
                         <div className="mt-1.5 flex items-center gap-2">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold text-[10px] border border-blue-200 dark:border-blue-800">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-[#0284c7]/25 text-[#38bdf8] font-semibold text-[10px] border border-[#0284c7]/40">
                             {doc.specialty}
                           </span>
-                          <div className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-zinc-300">
+                          <div className="flex items-center gap-1 text-[11px] text-white/80">
                             <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                             <span className="font-semibold">{doc.rating}</span>
                           </div>
@@ -989,35 +923,35 @@ function DoctorsConsultationContent() {
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 text-xs text-slate-600 dark:text-zinc-400 space-y-1">
+                    <div className="mt-3 pt-2.5 border-t border-white/10 text-xs text-white/70 space-y-1">
                       <div className="flex items-center justify-between text-[11px]">
                         <span>Experience:</span>
-                        <span className="font-semibold text-slate-800 dark:text-zinc-200">
+                        <span className="font-semibold text-white">
                           {doc.totalExperience}
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px]">
                         <span>Consultation Fee:</span>
-                        <span className="font-bold text-slate-900 dark:text-white">
+                        <span className="font-bold text-white">
                           ৳ {doc.fee} (inc. VAT)
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center gap-2">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2">
                     <Link
                       href={`/checkout?doctor=${encodeURIComponent(doc.specialty)}`}
-                      className="flex-1 py-2 text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors"
+                      className="flex-1 py-2 text-center rounded-xl bg-[#0284c7] hover:bg-[#0d9488] text-white text-xs font-semibold shadow-xs transition-colors"
                     >
                       Book Appointment
                     </Link>
                     <Link
                       href={`/doctors/${doc.id}`}
-                      className="px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-semibold transition-colors flex items-center gap-1"
+                      className="px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold transition-colors flex items-center gap-1"
                       title="View Doctor Profile"
                     >
-                      <Video className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                      <Video className="w-3.5 h-3.5 text-[#14b8a6]" />
                       <span>Profile</span>
                     </Link>
                   </div>
@@ -1029,7 +963,7 @@ function DoctorsConsultationContent() {
                 totalItems={filteredDoctors.length}
                 itemsPerPage={ITEMS_PER_PAGE}
                 onPageChange={setDoctorsPage}
-                variant="light"
+                variant="dark"
                 label="doctors"
               />
             </>
@@ -1044,7 +978,7 @@ export default function DoctorsConsultationPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center text-sm text-slate-500">
+        <div className="min-h-screen bg-[#071a2b] flex items-center justify-center text-sm text-white/70">
           Loading doctors...
         </div>
       }

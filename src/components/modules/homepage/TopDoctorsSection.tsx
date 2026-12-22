@@ -39,7 +39,7 @@ export default function TopDoctorsSection() {
   return (
     <section
       id="doctors"
-      className="relative w-full bg-[#071a2b] text-white py-20 sm:py-24 border-t border-white/10 overflow-hidden"
+      className="relative w-full bg-[#071a2b] text-white py-20 sm:py-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

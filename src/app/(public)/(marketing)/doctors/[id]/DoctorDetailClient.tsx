@@ -33,25 +33,25 @@ export default function DoctorDetailClient({ doctorId }: { doctorId: string }) {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-6">
+    <div className="w-full min-h-screen bg-[#071a2b] text-zinc-900 dark:text-zinc-100 pb-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* 1. Breadcrumb navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 flex-wrap"
+          className="text-xs text-white/70 flex items-center gap-1.5 flex-wrap"
         >
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+          <Link href="/" className="hover:text-[#14b8a6] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link
             href="/doctors"
-            className="hover:text-blue-600 transition-colors"
+            className="hover:text-[#14b8a6] transition-colors"
           >
             Doctors
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-zinc-800 dark:text-zinc-200 font-medium truncate max-w-xs">
+          <span className="text-white font-medium truncate max-w-xs">
             {doctor.name}
           </span>
         </nav>

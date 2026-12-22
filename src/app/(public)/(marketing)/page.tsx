@@ -1,4 +1,3 @@
-import FloatingChatBot from "@/components/modules/ai-assistant/FloatingChatBot";
 import DoctorCtaSection from "@/components/modules/homepage/DoctorCtaSection";
 import Hero from "@/components/modules/homepage/Hero";
 import HowItWorksSection from "@/components/modules/homepage/HowItWorksSection";
@@ -26,9 +25,6 @@ export default function HomePage() {
 
       {/* 5. Doctor Recruitment & Expansion CTA */}
       <DoctorCtaSection />
-
-      {/* 6. Floating AI Health Assistant Bot (Logo launcher + Popup Chatbot) */}
-      <FloatingChatBot />
     </div>
   );
 }

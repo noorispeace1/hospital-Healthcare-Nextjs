@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Bot,
+  Activity,
   CalendarCheck,
   Check,
   ChevronDown,
@@ -208,7 +208,7 @@ export default function Header() {
     {
       name: t("AI Health Assistant", "AI সহকারী"),
       url: "/ai-assistant",
-      icon: Bot,
+      icon: Activity,
     },
     { name: t("About Us", "আমাদের সম্পর্কে"), url: "/about-us", icon: HeartPulse },
   ];

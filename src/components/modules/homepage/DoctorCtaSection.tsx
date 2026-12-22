@@ -34,7 +34,7 @@ export default function DoctorCtaSection() {
   ];
 
   return (
-    <section className="py-20 bg-[#071a2b] text-white border-t border-white/10 relative overflow-hidden">
+    <section className="py-20 bg-[#071a2b] text-white relative">
       {/* Subtle primary ambient lighting */}
       <div
         className="absolute -top-32 -left-32 w-96 h-96 bg-[#0284c7]/15 rounded-full blur-3xl pointer-events-none"

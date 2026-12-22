@@ -200,19 +200,19 @@ function CheckoutContent() {
   const consultationFee = Number(selectedDoctor?.consultationFee || 0);
 
   return (
-    <div className="w-full min-h-screen bg-slate-50/70 dark:bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="w-full min-h-screen bg-[#071a2b] py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Title */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E2136E]/10 text-[#E2136E] border border-[#E2136E]/20">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#14b8a6]/20 text-[#14b8a6] border border-[#14b8a6]/35">
               <CreditCard className="w-3.5 h-3.5" />
               bKash Instant Checkout
             </span>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Appointment Checkout &amp; Slot Booking
             </h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-white/75">
               Select a verified doctor, pick an available slot for today, and
               confirm instantly with bKash.
             </p>

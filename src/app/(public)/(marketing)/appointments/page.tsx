@@ -191,28 +191,28 @@ export default function BookedAppointmentsPage() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 pb-20">
+    <div className="w-full min-h-screen bg-[#071a2b] text-slate-900 dark:text-zinc-100 pb-20">
       {/* Top Header Banner */}
-      <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs">
+      <section className="bg-[#071a2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#14b8a6]/20 text-[#14b8a6]">
                   <CalendarCheck className="w-3.5 h-3.5" />
                   Patient Portal
                 </span>
-                <span className="text-xs text-slate-500 dark:text-zinc-400">
+                <span className="text-xs text-white/70">
                   Patient:{" "}
-                  <strong className="text-slate-800 dark:text-zinc-200">
+                  <strong className="text-white">
                     {user.name || user.email}
                   </strong>
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 My Booked Appointments
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-2xl">
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
                 Track your confirmed consultations, access instant telehealth
                 video meeting rooms, and manage bKash payment receipts.
               </p>

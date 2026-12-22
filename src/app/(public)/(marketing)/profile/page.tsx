@@ -333,7 +333,7 @@ export default function UserProfilePage() {
     : "Verified Member";
 
   return (
-    <div className="w-full min-h-screen bg-[#f8fafc] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 pb-20">
+    <div className="w-full min-h-screen bg-[#071a2b] text-slate-900 dark:text-zinc-100 pb-20">
       {/* 1. Profile Hero Banner */}
       <section className="bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800 shadow-xs">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">

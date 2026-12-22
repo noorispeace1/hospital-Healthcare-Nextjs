@@ -22,20 +22,20 @@ export default function PatientSlotsPage() {
   });
 
   return (
-    <div className="w-full min-h-screen bg-slate-50/70 dark:bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="w-full min-h-screen bg-[#071a2b] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Hero Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#14b8a6]/20 text-[#14b8a6]">
               <Sparkles className="w-3.5 h-3.5" />
               Live Published Consultation Slots
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white flex items-center gap-2.5">
-              <CalendarCheck className="w-7 h-7 text-blue-600" />
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+              <CalendarCheck className="w-7 h-7 text-[#14b8a6]" />
               <span>Available Doctor Schedule Slots</span>
             </h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
+            <p className="text-sm text-white/75 max-w-2xl">
               Every slot published by our verified doctors appears here live.
               Select your preferred time card and pay instantly with bKash to
               confirm your serial &amp; video consultation link.

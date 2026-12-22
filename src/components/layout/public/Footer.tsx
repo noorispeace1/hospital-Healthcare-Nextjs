@@ -19,9 +19,9 @@ export default function Footer() {
   const isLoggedIn = Boolean(data?.data);
 
   return (
-    <footer className="w-full bg-[#071a2b] text-white/80 border-t border-white/10">
+    <footer className="w-full bg-[#071a2b] text-white/80">
       {/* Top Banner / Fast Booking Hotline */}
-      <div className="border-b border-white/10 bg-[#071a2b] py-10 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#071a2b] py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
@@ -212,7 +212,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright */}
-        <div className="mt-12 pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-4">
+        <div className="mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-4">
           <p>
             © {new Date().getFullYear()} Sync Healthcare. All rights reserved.
           </p>

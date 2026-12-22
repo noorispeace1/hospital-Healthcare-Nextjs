@@ -227,7 +227,7 @@ export default function PortalSlideSidebar() {
         onClick={() => setIsOpen(false)}
         onKeyDown={(e) => e.key === "Enter" && setIsOpen(false)}
         aria-hidden={!isOpen}
-        className={`fixed inset-0 z-50 bg-[#071a2b]/65 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[60] bg-[#071a2b]/70 backdrop-blur-xs transition-opacity duration-300 ${
           isOpen || (dragOffset !== null && dragOffset > 10)
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -242,10 +242,10 @@ export default function PortalSlideSidebar() {
           transition:
             dragOffset !== null ? "none" : "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        className="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] bg-[#071a2b] text-white border-r border-white/15 shadow-2xl flex flex-col"
+        className="fixed top-0 left-0 bottom-0 z-[70] w-72 max-w-[85vw] bg-[#071a2b] text-white border-r border-white/15 shadow-2xl flex flex-col"
       >
         {/* Drawer Header */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div className="pt-8 pb-5 px-5 border-b border-white/10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center shrink-0 ring-2 ring-[#14b8a6]/50 overflow-hidden">
               {user.imageUrl ? (

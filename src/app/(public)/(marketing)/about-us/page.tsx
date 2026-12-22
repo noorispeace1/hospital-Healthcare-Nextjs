@@ -39,25 +39,25 @@ export default function AboutUsPage() {
   ];
 
   return (
-    <div className="w-full bg-white dark:bg-zinc-950">
+    <div className="w-full min-h-screen bg-[#071a2b] text-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-18 lg:py-24 bg-gradient-to-b from-blue-50/60 via-white to-slate-50 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800">
+      <section className="relative overflow-hidden py-18 lg:py-24 bg-[#071a2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-            <HeartPulse className="w-4 h-4 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14b8a6]/15 border border-[#14b8a6]/35 text-[#14b8a6] text-xs font-semibold">
+            <HeartPulse className="w-4 h-4 text-[#14b8a6]" />
             <span>About Sync Healthcare</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-zinc-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight max-w-4xl mx-auto leading-tight">
             Synchronizing Patient Care with{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+            <span className="text-[#14b8a6]">
               Modern Technology
             </span>
           </h1>
 
-          <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+          <p className="text-white/75 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
             Founded with the conviction that quality healthcare should be
-            accessible in minutes, <strong>Sync Healthcare</strong> bridges the
+            accessible in minutes, <strong className="text-white">Sync Healthcare</strong> bridges the
             gap between world-class medical specialists and patients through
             intelligent triage, instant appointment scheduling, and digital clinic
             workflows.
@@ -66,13 +66,13 @@ export default function AboutUsPage() {
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <Link
               href="/register"
-              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all hover:scale-105"
+              className="px-6 py-3 rounded-xl bg-[#0284c7] hover:bg-[#0d9488] text-white font-bold text-sm shadow-md transition-all hover:scale-105"
             >
               Book an Appointment
             </Link>
             <Link
               href="/apply"
-              className="px-6 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-100 font-semibold text-sm border border-zinc-300 dark:border-zinc-700 transition-all"
+              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all"
             >
               Join Our Medical Faculty
             </Link>
@@ -83,10 +83,10 @@ export default function AboutUsPage() {
       {/* Core Values & Pillars */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
-          <h2 className="text-3xl font-extrabold text-zinc-900 dark:text-white">
+          <h2 className="text-3xl font-extrabold text-white">
             What Drives Sync Healthcare
           </h2>
-          <p className="text-zinc-500 text-sm">
+          <p className="text-white/70 text-sm">
             Our technology and medical practices rest upon 4 core commitments to
             our patients and doctors.
           </p>

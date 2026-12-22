@@ -45,11 +45,7 @@ export default function DataPagination({
   const isDark = variant === "dark";
 
   return (
-    <div
-      className={`mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t ${
-        isDark ? "border-white/10" : "border-slate-200 dark:border-zinc-800"
-      }`}
-    >
+    <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
       <p
         className={`text-xs font-medium ${
           isDark ? "text-white/70" : "text-slate-500 dark:text-zinc-400"
