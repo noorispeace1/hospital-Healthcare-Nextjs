@@ -290,7 +290,7 @@ export default function Header() {
         ];
 
   return (
-    <header className="relative z-50 w-full bg-transparent">
+    <header className="sticky top-0 z-50 w-full bg-[#071a2b]">
       {/* 1. Top Hospital Marquee Bar */}
       <div className="bg-[#0284c7] text-white text-[11px] sm:text-xs py-1.5 overflow-hidden">
         <div className="max-w-full flex items-center">
@@ -333,23 +333,23 @@ export default function Header() {
         </div>
       </div>
 
-      {/* 2. Static Navigation Bar (Mobile/Tab: clean white bg + black text | Desktop: transparent + white text) */}
-      <div className="w-full bg-white text-black border-b border-slate-200 lg:bg-transparent lg:text-white lg:border-b-0">
+      {/* 2. Sticky Navigation Bar (Unified dark navy #071a2b across mobile, tablet & desktop) */}
+      <div className="w-full bg-[#071a2b]/95 backdrop-blur-md text-white border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
           <Link
             href="/"
             className="flex items-center gap-3 group flex-shrink-0"
           >
-            <div className="relative flex items-center justify-center p-1.5 rounded-xl bg-slate-100 border border-[#0d9488]/30 lg:bg-white/10 lg:border-[#14b8a6]/35 group-hover:scale-105 group-hover:border-[#14b8a6] transition-all duration-300">
+            <div className="relative flex items-center justify-center p-1.5 rounded-xl bg-white/10 border border-[#14b8a6]/35 group-hover:scale-105 group-hover:border-[#14b8a6] transition-all duration-300">
               <Logo />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#0d9488] lg:text-[#14b8a6]">
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-[#14b8a6]">
                   Sync
                 </span>
-                <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-black lg:text-white">
+                <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                   Healthcare
                 </span>
               </div>
@@ -615,35 +615,35 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Mobile & Tablet Controls (Black text) */}
+          {/* Mobile & Tablet Controls */}
           <div className="lg:hidden flex items-center gap-2">
             <button
               type="button"
               onClick={() => setLang(lang === "en" ? "bn" : "en")}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-300 text-[11px] font-bold text-black hover:border-[#0284c7] hover:text-[#0284c7] cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-white/25 bg-white/5 text-[11px] font-bold text-white hover:border-[#14b8a6] hover:text-[#14b8a6] transition-colors cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-black" />
+              <Globe className="w-3.5 h-3.5" />
               <span>{lang === "en" ? "BN" : "EN"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl border border-slate-300 text-black hover:bg-slate-100 transition-all active:scale-95 cursor-pointer"
+              className="p-2 rounded-xl border border-white/25 bg-white/5 text-white hover:bg-white/10 hover:border-[#14b8a6] transition-all active:scale-95 cursor-pointer"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-black" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-5 h-5 text-black" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
         </div>
 
-        {/* 3. Mobile & Tablet Navigation Drawer (Clean white bg + black text) */}
+        {/* 3. Mobile & Tablet Navigation Drawer (Unified dark navy #071a2b) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white text-black px-4 py-5 space-y-4 shadow-xl">
+          <div className="lg:hidden border-t border-white/10 bg-[#071a2b] text-white px-4 py-5 space-y-4 shadow-2xl max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
             {/* Mobile Search Pill */}
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
@@ -651,19 +651,19 @@ export default function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("Search...", "সার্চ করুন...")}
-                className="w-full h-10 pl-4 pr-10 rounded-full bg-white border border-[#0d9488] text-xs text-black placeholder:text-black/50 focus:outline-none focus:ring-2 focus:ring-[#0d9488]/25"
+                className="w-full h-10 pl-4 pr-10 rounded-full bg-white/5 border border-[#14b8a6]/70 text-xs text-white placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-[#14b8a6]/30"
               />
               <button
                 type="submit"
                 aria-label="Search"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-black/70"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/75 hover:text-[#14b8a6]"
               >
                 <Search className="w-4 h-4" />
               </button>
             </form>
 
             {searchQuery.trim().length > 0 && searchResults.length > 0 && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 divide-y divide-slate-200 overflow-hidden">
+              <div className="rounded-xl border border-[#14b8a6]/30 bg-[#0a2239] divide-y divide-white/10 overflow-hidden">
                 {searchResults.slice(0, 5).map((res) => (
                   <Link
                     key={res.id}
@@ -672,10 +672,10 @@ export default function Header() {
                       setMobileMenuOpen(false);
                       setSearchQuery("");
                     }}
-                    className="flex items-center justify-between px-3.5 py-2.5 text-xs text-black hover:bg-slate-100"
+                    className="flex items-center justify-between px-3.5 py-2.5 text-xs text-white hover:bg-white/10"
                   >
                     <span className="truncate font-medium">{res.title}</span>
-                    <span className="text-[9px] font-bold uppercase text-[#0284c7] ml-2">
+                    <span className="text-[9px] font-bold uppercase text-[#14b8a6] ml-2">
                       {res.type}
                     </span>
                   </Link>
@@ -685,7 +685,7 @@ export default function Header() {
 
             {/* User Profile Card on Mobile */}
             {user && (
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div className="p-3.5 rounded-2xl bg-[#0a2239] border border-white/10 flex items-center justify-between">
                 <Link
                   href="/profile"
                   onClick={() => setMobileMenuOpen(false)}
@@ -702,13 +702,13 @@ export default function Header() {
                     ) : (
                       userInitials
                     )}
-                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#14b8a6] ring-2 ring-white" />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#14b8a6] ring-2 ring-[#0a2239]" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-black">
+                    <h4 className="text-xs font-bold text-white">
                       {user.name || user.email}
                     </h4>
-                    <span className="inline-block px-1.5 py-0.2 rounded-full text-[9px] font-black bg-[#0284c7]/10 text-[#0284c7]">
+                    <span className="inline-block px-1.5 py-0.2 rounded-full text-[9px] font-black bg-[#14b8a6]/15 text-[#14b8a6]">
                       {role} • {t("View Profile", "প্রোফাইল দেখুন")}
                     </span>
                   </div>
@@ -718,7 +718,7 @@ export default function Header() {
                   <Link
                     href={dashboardRoute[role]}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="px-3 py-1.5 bg-[#0284c7] text-white text-xs font-bold rounded-xl"
+                    className="px-3 py-1.5 bg-[#0284c7] hover:bg-[#0d9488] text-white text-xs font-bold rounded-xl"
                   >
                     {t("Portal", "পোর্টাল")}
                   </Link>
@@ -726,7 +726,7 @@ export default function Header() {
               </div>
             )}
 
-            {/* Mobile Nav Links (Black text) */}
+            {/* Mobile Nav Links */}
             <nav className="flex flex-col space-y-1">
               {routes.map((route) => {
                 const Icon = route.icon;
@@ -742,17 +742,17 @@ export default function Header() {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
                         isActive
-                          ? "text-[#0284c7] bg-[#0284c7]/10 font-bold"
-                          : "text-black hover:bg-slate-100 hover:text-[#0284c7]"
+                          ? "text-[#14b8a6] bg-white/10 font-bold"
+                          : "text-white/90 hover:bg-white/10 hover:text-[#14b8a6]"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <Icon
-                          className={`w-4 h-4 ${isActive ? "text-[#0284c7]" : "text-black/70"}`}
+                          className={`w-4 h-4 ${isActive ? "text-[#14b8a6]" : "text-white/70"}`}
                         />
                         <span>{route.name}</span>
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-black/40" />
+                      <ChevronRight className="w-3.5 h-3.5 text-white/40" />
                     </Link>
 
                     {route.children && route.children.length > 0 && (
@@ -764,8 +764,8 @@ export default function Header() {
                             onClick={() => setMobileMenuOpen(false)}
                             className={`block px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                               pathname === child.url
-                                ? "text-[#0284c7] bg-[#0284c7]/10 font-bold"
-                                : "text-black/80 hover:bg-slate-100 hover:text-[#0284c7]"
+                                ? "text-[#14b8a6] bg-white/10 font-bold"
+                                : "text-white/75 hover:bg-white/10 hover:text-[#14b8a6]"
                             }`}
                           >
                             {child.name}
@@ -779,20 +779,20 @@ export default function Header() {
             </nav>
 
             {/* Mobile Actions Bottom */}
-            <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
+            <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
               {!data ? (
                 <>
                   <Link
                     href="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full text-center py-2.5 text-xs font-bold border border-slate-300 rounded-xl text-black hover:bg-slate-100"
+                    className="w-full text-center py-2.5 text-xs font-bold border border-white/25 rounded-xl text-white hover:bg-white/10 transition-colors"
                   >
                     {t("Login", "লগইন")}
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full text-center py-2.5 text-xs font-bold bg-[#0284c7] hover:bg-[#0d9488] text-white rounded-xl"
+                    className="w-full text-center py-2.5 text-xs font-bold bg-[#0284c7] hover:bg-[#0d9488] text-white rounded-xl transition-colors"
                   >
                     {t("Register as Patient", "পেশেন্ট রেজিস্ট্রেশন")}
                   </Link>
@@ -805,9 +805,9 @@ export default function Header() {
                     handleLogout();
                   }}
                   disabled={isLoggingOut}
-                  className="w-full py-2.5 text-xs font-bold text-black bg-slate-100 border border-slate-300 rounded-xl flex items-center justify-center gap-2"
+                  className="w-full py-2.5 text-xs font-bold text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl flex items-center justify-center gap-2 transition-colors"
                 >
-                  <LogOut className="w-4 h-4 text-black" />
+                  <LogOut className="w-4 h-4 text-white" />
                   <span>{t("Logout from Account", "লগআউট করুন")}</span>
                 </button>
               )}
