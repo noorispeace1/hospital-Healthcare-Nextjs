@@ -14,9 +14,6 @@ export default function RegisterPage() {
               <span className="text-lg font-bold tracking-tight text-white">
                 Sync <span className="text-[#14b8a6]">Healthcare</span>
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">
-                Synchronized Medical Care
-              </span>
             </div>
           </Link>
         </div>

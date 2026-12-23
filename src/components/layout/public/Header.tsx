@@ -353,9 +353,6 @@ export default function Header() {
                   Healthcare
                 </span>
               </div>
-              <span className="text-[9px] uppercase font-bold tracking-widest text-black/60 lg:text-white/60 -mt-1 hidden sm:block">
-                {t("Synchronized Medical Care", "সমন্বিত চিকিৎসা সেবা")}
-              </span>
             </div>
           </Link>
 

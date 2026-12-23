@@ -16,6 +16,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
+import HealthcareLoader from "@/components/ui/HealthcareLoader";
 import {
   useCreateSchedule,
   useDeleteSchedule,
@@ -458,9 +459,7 @@ export default function DoctorSchedulesPage() {
       <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-xs">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-8 text-center text-sm text-zinc-500">
-              Loading schedules...
-            </div>
+            <HealthcareLoader compact label="Loading your schedules..." />
           ) : schedules.length === 0 ? (
             <div className="p-8 text-center text-sm text-zinc-500">
               No schedules created yet. Use the Quick Schedule Creator above to

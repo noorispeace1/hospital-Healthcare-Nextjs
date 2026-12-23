@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import HealthcareLoader from "@/components/ui/HealthcareLoader";
 
 export default function DoctorAppointmentsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -77,7 +78,7 @@ export default function DoctorAppointmentsPage() {
       <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-xs">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-8 text-center text-sm text-zinc-500">Loading appointments...</div>
+            <HealthcareLoader compact label="Loading patient appointments..." />
           ) : filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-zinc-500">No appointments found.</div>
           ) : (

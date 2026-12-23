@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import HealthcareLoader from "@/components/ui/HealthcareLoader";
 import { useAllSchedules } from "@/hooks";
 
 export default function AdminSchedulesPage() {
@@ -168,9 +169,7 @@ export default function AdminSchedulesPage() {
       <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-xs">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-8 text-center text-sm text-zinc-500">
-              Loading schedules...
-            </div>
+            <HealthcareLoader compact label="Loading doctor schedules..." />
           ) : filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-zinc-500">
               No schedules match this filter.

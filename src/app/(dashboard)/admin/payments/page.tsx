@@ -1,6 +1,7 @@
 "use client";
 
 import { useAllPayments } from "@/hooks";
+import HealthcareLoader from "@/components/ui/HealthcareLoader";
 import { CreditCard, DollarSign } from "lucide-react";
 
 export default function AdminPaymentsPage() {
@@ -21,7 +22,7 @@ export default function AdminPaymentsPage() {
       <div className="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 shadow-xs">
         <div className="overflow-x-auto">
           {isLoading ? (
-            <div className="p-8 text-center text-sm text-zinc-500">Loading transactions...</div>
+            <HealthcareLoader compact label="Loading payment transactions..." />
           ) : payments.length === 0 ? (
             <div className="p-8 text-center text-sm text-zinc-500">No payment transactions recorded yet.</div>
           ) : (

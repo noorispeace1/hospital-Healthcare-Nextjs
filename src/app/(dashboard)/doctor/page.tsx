@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import HealthcareLoader, { MedicalStatSpinner } from "@/components/ui/HealthcareLoader";
 import {
   useDoctorAnalytics,
   useDoctorAppointments,
@@ -71,9 +72,11 @@ export default function DoctorDashboardPage() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading
-              ? "..."
-              : `${(stats?.totalDoctorEarnings ?? 0).toLocaleString()} BDT`}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              `${(stats?.totalDoctorEarnings ?? 0).toLocaleString()} BDT`
+            )}
           </div>
           <p className="text-xs text-slate-400">Net consultation payouts</p>
         </div>
@@ -88,7 +91,11 @@ export default function DoctorDashboardPage() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading ? "..." : (stats?.totalAppointments ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.totalAppointments ?? 0)
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <span>
@@ -116,10 +123,12 @@ export default function DoctorDashboardPage() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading
-              ? "..."
-              : (stats?.upcomingAppointments ?? 0) +
-                (stats?.ongoingAppointments ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.upcomingAppointments ?? 0) +
+              (stats?.ongoingAppointments ?? 0)
+            )}
           </div>
           <p className="text-xs text-slate-400">Awaiting consultation today</p>
         </div>
@@ -134,7 +143,11 @@ export default function DoctorDashboardPage() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading ? "..." : (stats?.publishedSchedules ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.publishedSchedules ?? 0)
+            )}
           </div>
           <p className="text-xs text-slate-400">
             Patients Joined:{" "}
@@ -167,9 +180,7 @@ export default function DoctorDashboardPage() {
 
         <div className="overflow-x-auto">
           {isAppointmentsLoading ? (
-            <div className="p-8 text-center text-sm text-slate-400">
-              Loading appointments...
-            </div>
+            <HealthcareLoader compact label="Loading appointments..." />
           ) : upcoming.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-400">
               No upcoming appointments. Create or publish schedules to allow

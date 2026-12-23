@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import DoctorReviewSheet from "@/components/modules/doctor-approval/doctor-review-sheet";
+import HealthcareLoader, { MedicalStatSpinner } from "@/components/ui/HealthcareLoader";
 import { Button } from "@/components/ui/button";
 import { useAdminAnalytics, useAllDoctors } from "@/hooks";
 
@@ -60,7 +61,11 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading ? "..." : (stats?.totalApprovedDoctors ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.totalApprovedDoctors ?? 0)
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <span>
@@ -86,7 +91,11 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading ? "..." : (stats?.totalPatients ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.totalPatients ?? 0)
+            )}
           </div>
           <p className="text-xs text-slate-400">Registered hospital patients</p>
         </div>
@@ -101,7 +110,11 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading ? "..." : (stats?.totalAppointments ?? 0)}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              (stats?.totalAppointments ?? 0)
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <span>
@@ -129,9 +142,11 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="text-2xl font-bold text-white">
-            {isAnalyticsLoading
-              ? "..."
-              : `${(stats?.totalRevenue ?? 0).toLocaleString()} BDT`}
+            {isAnalyticsLoading ? (
+              <MedicalStatSpinner />
+            ) : (
+              `${(stats?.totalRevenue ?? 0).toLocaleString()} BDT`
+            )}
           </div>
           <p className="text-xs text-slate-400">
             Refunded:{" "}
@@ -166,9 +181,7 @@ export default function AdminDashboard() {
 
         <div className="overflow-x-auto">
           {isDoctorsLoading ? (
-            <div className="p-8 text-center text-sm text-slate-400">
-              Loading applications...
-            </div>
+            <HealthcareLoader compact label="Loading verification requests..." />
           ) : pendingDoctors.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-400">
               No pending applications! All doctor registrations are processed.

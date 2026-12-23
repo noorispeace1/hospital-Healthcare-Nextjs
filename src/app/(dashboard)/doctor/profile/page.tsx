@@ -5,6 +5,7 @@ import { useGetMe, useUpdateDoctorProfile } from "@/hooks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
+import HealthcareLoader from "@/components/ui/HealthcareLoader";
 import { User, Mail, Phone, MapPin, Award, DollarSign } from "lucide-react";
 
 export default function DoctorProfilePage() {
@@ -63,7 +64,12 @@ export default function DoctorProfilePage() {
   };
 
   if (isLoading) {
-    return <div className="p-8 text-center text-sm text-zinc-500">Loading profile...</div>;
+    return (
+      <HealthcareLoader
+        sublabel="Clinical Profile"
+        label="Loading your doctor profile..."
+      />
+    );
   }
 
   return (
