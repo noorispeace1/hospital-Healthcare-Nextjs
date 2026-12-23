@@ -12,7 +12,7 @@ export default function VerifyAccountPage() {
           <Link href="/" className="flex items-center gap-2 font-medium">
             <div className="flex items-center gap-2">
               <Logo />
-              <span>PH Healthcare</span>
+              <span className="text-white">Sync <span className="text-[#14b8a6]">Healthcare</span></span>
             </div>
           </Link>
         </div>
