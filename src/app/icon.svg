@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0F172A" />
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#1E3A5F" stroke-width="2" />
+  <!-- Balanced geometric medical cross -->
+  <path
+    d="M27 14C27 12.8954 27.8954 12 29 12H35C36.1046 12 37 12.8954 37 14V27H50C51.1046 27 52 27.8954 52 29V35C52 36.1046 51.1046 37 50 37H37V50C37 51.1046 36.1046 52 35 52H29C27.8954 52 27 51.1046 27 50V37H14C12.8954 37 12 36.1046 12 35V29C12 27.8954 12.8954 27 14 27H27V14Z"
+    fill="#FFFFFF"
+    fill-opacity="0.96"
+  />
+  <!-- Synchronized clinical pulse ribbon -->
+  <path
+    d="M12 32H23L27.5 23L33.5 41L38.5 28L41.5 32H52"
+    stroke="#0F766E"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M12 32H23L27.5 23L33.5 41L38.5 28L41.5 32H52"
+    stroke="#14B8A6"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

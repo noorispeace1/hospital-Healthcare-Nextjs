@@ -6,6 +6,7 @@ const backendOrigin = (
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   reactCompiler: true,
   images: {
     unoptimized: true,
