@@ -6,7 +6,7 @@ const backendOrigin = (
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(process.env.VERCEL ? {} : { output: "standalone" }),
   reactCompiler: true,
   images: {
     unoptimized: true,
